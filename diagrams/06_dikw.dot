@@ -1,0 +1,16 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=BT;
+ data [label="DATA
+Fictional transactions and service notes | real NHTSA raw records",fillcolor="#e9eef2"];
+ info [label="INFORMATION
+Canonical vehicle histories | normalized campaign applicability
+Versioned source metadata and predictions",fillcolor="#e5f1ee"];
+ know [label="KNOWLEDGE
+Ranked prior notes | potential campaign matches | suggested specialty
+Label precedence and source-linked evidence",fillcolor="#dceaf2"];
+ wisdom [label="WISDOM
+Human technician review and manager disposition
+Proceed or defer, then assess guidance and outcomes",fillcolor="#d7e1f0"];
+ data -> info [label="validate, link, transform"];info -> know [label="retrieve, classify, screen"];know -> wisdom [label="review and govern"];
+
+}

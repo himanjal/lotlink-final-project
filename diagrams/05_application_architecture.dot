@@ -1,0 +1,20 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ users [label="Advisor / salesperson / technician / manager / data steward"];
+ web [label="Presentation: FastAPI + HTML forms
+Workflow forms and effectiveness dashboard",fillcolor="#d9e9f0"];
+ business [label="Application services
+State transitions / validation / immutable review evidence"];
+ orm [label="Data access: SQLAlchemy ORM
+Mapped classes / scoped sessions / joins"];
+ pg [label="PostgreSQL 16 target
+Operational + historical analytics + lotlink_v4",fillcolor="#d9e9f0"];
+ lake [label="Azure Blob Storage target
+Private source and artifact objects",fillcolor="#e4f2ed"];
+ worker [label="Independent scheduled worker
+NHTSA ingest / SVM inference / gated retraining",fillcolor="#e4f2ed"];
+ fetch [label="Optional daily official API producer",fillcolor="#e4f2ed"];
+ users -> web;web -> business;business -> orm;orm -> pg;business -> lake [label="notes"]; lake -> worker;worker -> pg [label="atomic publish"];fetch -> lake;
+ {rank=same;pg;lake;worker}
+
+}

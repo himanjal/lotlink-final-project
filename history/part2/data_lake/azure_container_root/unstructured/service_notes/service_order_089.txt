@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 89 | Opened 2026-03-27 | Closed 2026-03-30
+Dealership: LotLink Queens (LOT-A)
+Vehicle: 2021 Honda Civic | VIN ZZZ00000000000010 | Vehicle ID 10
+Odometer: 36,361 miles | Customer ID 7
+Concern: BATTERY | Total cost USD 189.00 | Status CLOSED
+Summary on file: Repeat battery reported; review prior service notes
+Cross-location history: service order 85 on 2026-01-04 at LotLink Jersey City covered the same concern; this looks like a repeat concern.
+Inspection: Load-tested the battery and charging system.
+Observations: Battery failed load test.
+Work performed / recommendation: Fitted a new battery and verified charging output.
+No real customer or vehicle data is present.

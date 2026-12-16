@@ -1,0 +1,111 @@
+LotLink validation report - generated 2026-11-18T20:54:15
+Container layout checked: /home/claude/pkg/LotLink_Emily_Package/azure_container_root
+
+[PASS] headers match contract: dealerships
+[PASS] headers match contract: source_systems
+[PASS] headers match contract: customers
+[PASS] headers match contract: customer_source_records
+[PASS] headers match contract: vehicles
+[PASS] headers match contract: inventory_records
+[PASS] headers match contract: vehicle_transfers
+[PASS] headers match contract: sales
+[PASS] headers match contract: trade_ins
+[PASS] headers match contract: service_orders
+[PASS] headers match contract: documents
+[PASS] headers match contract: recall_campaigns
+[PASS] headers match contract: vehicle_recall_matches
+[PASS] PK unique & non-empty: dealerships.dealership_id  -- 3 rows
+[PASS] PK unique & non-empty: source_systems.source_system_id  -- 6 rows
+[PASS] PK unique & non-empty: customers.customer_id  -- 58 rows
+[PASS] PK unique & non-empty: customer_source_records.customer_source_record_id  -- 131 rows
+[PASS] PK unique & non-empty: vehicles.vehicle_id  -- 83 rows
+[PASS] PK unique & non-empty: inventory_records.inventory_id  -- 98 rows
+[PASS] PK unique & non-empty: vehicle_transfers.transfer_id  -- 18 rows
+[PASS] PK unique & non-empty: sales.sale_id  -- 63 rows
+[PASS] PK unique & non-empty: trade_ins.trade_in_id  -- 9 rows
+[PASS] PK unique & non-empty: service_orders.service_order_id  -- 127 rows
+[PASS] PK unique & non-empty: documents.document_id  -- 42 rows
+[PASS] PK unique & non-empty: recall_campaigns.recall_campaign_id  -- 6 rows
+[PASS] PK unique & non-empty: vehicle_recall_matches.vehicle_recall_match_id  -- 31 rows
+[PASS] FK source_systems.dealership_id -> dealerships.dealership_id
+[PASS] FK customer_source_records.customer_id -> customers.customer_id
+[PASS] FK customer_source_records.source_system_id -> source_systems.source_system_id
+[PASS] FK inventory_records.vehicle_id -> vehicles.vehicle_id
+[PASS] FK inventory_records.dealership_id -> dealerships.dealership_id
+[PASS] FK inventory_records.source_system_id -> source_systems.source_system_id
+[PASS] FK vehicle_transfers.vehicle_id -> vehicles.vehicle_id
+[PASS] FK vehicle_transfers.from_dealership_id -> dealerships.dealership_id
+[PASS] FK vehicle_transfers.to_dealership_id -> dealerships.dealership_id
+[PASS] FK sales.inventory_id -> inventory_records.inventory_id
+[PASS] FK sales.customer_id -> customers.customer_id
+[PASS] FK sales.source_system_id -> source_systems.source_system_id
+[PASS] FK trade_ins.sale_id -> sales.sale_id
+[PASS] FK trade_ins.trade_in_vehicle_id -> vehicles.vehicle_id
+[PASS] FK service_orders.vehicle_id -> vehicles.vehicle_id
+[PASS] FK service_orders.dealership_id -> dealerships.dealership_id
+[PASS] FK service_orders.customer_id -> customers.customer_id
+[PASS] FK service_orders.source_system_id -> source_systems.source_system_id
+[PASS] FK documents.source_system_id -> source_systems.source_system_id
+[PASS] FK documents.sale_id -> sales.sale_id
+[PASS] FK documents.service_order_id -> service_orders.service_order_id
+[PASS] FK documents.vehicle_id -> vehicles.vehicle_id
+[PASS] FK recall_campaigns.source_system_id -> source_systems.source_system_id
+[PASS] FK vehicle_recall_matches.vehicle_id -> vehicles.vehicle_id
+[PASS] FK vehicle_recall_matches.recall_campaign_id -> recall_campaigns.recall_campaign_id
+[PASS] inventory: departure >= arrival
+[PASS] inventory: at most one active (open) stay per vehicle
+[PASS] inventory: no overlapping stays for one vehicle
+[PASS] transfers: source != destination
+[PASS] transfers: inventory rows agree with transfer_status (COMPLETED=out+in, IN_TRANSIT=out only, PLANNED/CANCELLED=none)
+[PASS] sales: sale_date falls inside the inventory stay
+[PASS] sales: COMPLETED sale <-> stay is SOLD with departure = sale_date
+[PASS] inventory: SOLD exactly when a COMPLETED sale exists
+[PASS] inventory: SALE_PENDING exactly when a PENDING sale exists
+[PASS] inventory: departure_date present iff stay has ended/left
+[PASS] sales: at most one live (non-cancelled) sale per stay
+[PASS] vocabulary: dealerships.status uses only proposed values
+[PASS] coverage: every proposed dealerships.status value has an example row
+[PASS] vocabulary: customers.customer_status uses only proposed values
+[PASS] coverage: every proposed customers.customer_status value has an example row
+[PASS] vocabulary: customer_source_records.match_status uses only proposed values
+[PASS] coverage: every proposed customer_source_records.match_status value has an example row
+[PASS] vocabulary: inventory_records.inventory_status uses only proposed values
+[PASS] coverage: every proposed inventory_records.inventory_status value has an example row
+[PASS] vocabulary: inventory_records.acquisition_type uses only proposed values
+[PASS] coverage: every proposed inventory_records.acquisition_type value has an example row
+[PASS] vocabulary: vehicle_transfers.transfer_status uses only proposed values
+[PASS] coverage: every proposed vehicle_transfers.transfer_status value has an example row
+[PASS] vocabulary: sales.sale_status uses only proposed values
+[PASS] coverage: every proposed sales.sale_status value has an example row
+[PASS] vocabulary: service_orders.service_status uses only proposed values
+[PASS] coverage: every proposed service_orders.service_status value has an example row
+[PASS] vocabulary: vehicle_recall_matches.verification_status uses only proposed values
+[PASS] coverage: every proposed vehicle_recall_matches.verification_status value has an example row
+[PASS] vocabulary: vehicle_recall_matches.match_basis uses only proposed values
+[PASS] coverage: every proposed vehicle_recall_matches.match_basis value has an example row
+[PASS] timeline: no active unit older than 365 days at the as-of date (2026-11-15)  -- oldest 165 d, median 66 d, n=16
+[PASS] timeline: no event dated after the as-of date
+[PASS] service_orders: odometer never decreases per vehicle (by date)
+[PASS] service_orders: odometer growth <= 150 mi/day
+[PASS] service_orders: every serviced vehicle has a COMPLETED sale (no customer service on unsold stock)
+[PASS] service_orders: customer_id = buyer of the vehicle (ownership rule)
+[PASS] service_orders: opened on/after the sale date
+[PASS] service_orders: closed_on present iff CLOSED, and >= opened_on
+[PASS] documents: exactly one of sale/service_order/vehicle set
+[PASS] documents: every blob_path exists in container layout  -- 42 paths
+[PASS] documents: sha256 matches file bytes
+[PASS] unstructured files all registered in documents.csv
+[PASS] recall matches: a year/make/model match is only ever POTENTIAL; verified statuses need a VIN-level basis
+[PASS] recall matches: verified examples are labeled FICTIONAL (never presented as NHTSA)
+[PASS] recall campaigns: labeled synthetic / DEMO-
+[PASS] recall matches: vehicle really fits campaign make/model/year
+[PASS] recall matches: no repeated vehicle/campaign pair
+[PASS] recall matches: current-inventory vehicles are screened (supports the DIKW example)  -- 15 current vehicles flagged
+[PASS] vehicles: VINs unique, 17 chars
+[PASS] vehicles: all VINs are obviously synthetic (ZZZ prefix)
+[PASS] customer emails use reserved example.test domain
+[PASS] showcase scenario: vehicle 8 transfer + sale to customer 1 + service at LOT-B and LOT-C
+[PASS] coverage: vehicles with multiple inventory stays  -- 15 vehicles
+[PASS] coverage: service in more than one dealership  -- {'2': 39, '3': 48, '1': 40}
+
+SUMMARY: 106 pass, 0 warn, 0 fail

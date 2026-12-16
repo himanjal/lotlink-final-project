@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 30 | Date: 2026-04-03
+Dealership: LotLink Brooklyn (LOT-B)
+Customer ID: 25
+Vehicle: 2020 Nissan Rogue | VIN ZZZ00000000000045 | Inventory ID 57
+
+Line items:
+  Vehicle price        USD 16,856.00
+  Net amount due       USD 16,856.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

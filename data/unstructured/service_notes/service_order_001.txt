@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 1 | Opened 2025-10-04 | Closed 2025-10-06
+Dealership: LotLink Brooklyn (LOT-B)
+Vehicle: 2019 Honda CR-V | VIN ZZZ00000000000008 | Vehicle ID 8
+Odometer: 33,195 miles | Customer ID 1
+Concern: BRAKES | Total cost USD 108.00 | Status CLOSED
+Summary on file: Repeat brake noise reported; review prior service notes
+Inspection: Checked pads, rotors and fluid level.
+Observations: Uneven pad wear on the front axle.
+Work performed / recommendation: Replaced pads and resurfaced rotors; re-check at next visit.
+No real customer or vehicle data is present.

@@ -1,0 +1,4 @@
+RunId: green_prune_lk40gwx00w
+Web View: https://ml.azure.com/runs/green_prune_lk40gwx00w?wsid=/subscriptions/4073f4d2-221a-4bc6-bb8e-1233f020f2e3/resourcegroups/lotlink/workspaces/lotlink-ml
+ERROR: Met error <class 'binascii.Error'>:Incorrect padding
+Please check log by running the command with '--debug' for more details.

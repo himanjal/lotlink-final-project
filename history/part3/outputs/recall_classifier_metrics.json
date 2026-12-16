@@ -1,0 +1,118 @@
+{
+  "experiment": "NHTSA defect-description component classification",
+  "unit_of_analysis": "distinct CAMPNO; model-year rows never split across training/test",
+  "raw_variant_rows": 923,
+  "unique_campaigns": 102,
+  "label_counts": {
+    "POWERTRAIN_FUEL": 34,
+    "OCCUPANT_SAFETY": 22,
+    "EQUIPMENT_BODY_VISIBILITY": 20,
+    "CHASSIS_BRAKES": 13,
+    "ELECTRONICS_ASSISTANCE": 13
+  },
+  "seed": 42,
+  "training_campaigns": 76,
+  "holdout_campaigns": 26,
+  "model_selection": "5-fold stratified CV on training campaigns only; select max mean macro-F1",
+  "cv_by_model": {
+    "most_frequent": {
+      "cv_macro_f1_mean": 0.09904761904761905,
+      "cv_macro_f1_std": 0.0019047619047619093,
+      "cv_macro_f1_folds": [
+        0.09523809523809523,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "multinomial_nb": {
+      "cv_macro_f1_mean": 0.34577310924369753,
+      "cv_macro_f1_std": 0.10117415351085185,
+      "cv_macro_f1_folds": [
+        0.425,
+        0.29764705882352943,
+        0.1843137254901961,
+        0.4742857142857143,
+        0.3476190476190476
+      ]
+    },
+    "logistic_balanced": {
+      "cv_macro_f1_mean": 0.6433131313131313,
+      "cv_macro_f1_std": 0.14373517179968326,
+      "cv_macro_f1_folds": [
+        0.76,
+        0.5933333333333333,
+        0.5077777777777778,
+        0.86,
+        0.4954545454545454
+      ]
+    },
+    "linear_svc_balanced": {
+      "cv_macro_f1_mean": 0.588995670995671,
+      "cv_macro_f1_std": 0.1620769979993637,
+      "cv_macro_f1_folds": [
+        0.76,
+        0.6171428571428572,
+        0.3933333333333333,
+        0.7647619047619048,
+        0.40974025974025974
+      ]
+    }
+  },
+  "selected_model": "logistic_balanced",
+  "holdout_accuracy": 0.5769230769230769,
+  "holdout_macro_f1": 0.47552213868003346,
+  "dummy_holdout_macro_f1": 0.10285714285714284,
+  "classification_report": {
+    "CHASSIS_BRAKES": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
+      "support": 3.0
+    },
+    "ELECTRONICS_ASSISTANCE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    "EQUIPMENT_BODY_VISIBILITY": {
+      "precision": 0.25,
+      "recall": 0.2,
+      "f1-score": 0.2222222222222222,
+      "support": 5.0
+    },
+    "OCCUPANT_SAFETY": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 6.0
+    },
+    "POWERTRAIN_FUEL": {
+      "precision": 0.6,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.631578947368421,
+      "support": 9.0
+    },
+    "accuracy": 0.5769230769230769,
+    "macro avg": {
+      "precision": 0.4533333333333333,
+      "recall": 0.5066666666666666,
+      "f1-score": 0.47552213868003346,
+      "support": 26.0
+    },
+    "weighted avg": {
+      "precision": 0.5057692307692307,
+      "recall": 0.5769230769230769,
+      "f1-score": 0.5360837992416939,
+      "support": 26.0
+    }
+  },
+  "limitations": [
+    "small campaign-level sample and broad hand-mapped component classes",
+    "NHTSA defect descriptions differ from synthetic technician notes; no production transfer claim",
+    "holdout contains only 26 campaigns; uncertainty substantial",
+    "not used to establish real VIN recall applicability"
+  ]
+}

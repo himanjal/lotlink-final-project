@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 32 | Date: 2026-05-18
+Dealership: LotLink Brooklyn (LOT-B)
+Customer ID: 27
+Vehicle: 2021 Honda CR-V | VIN ZZZ00000000000044 | Inventory ID 56
+
+Line items:
+  Vehicle price        USD 19,741.00
+  Net amount due       USD 19,741.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

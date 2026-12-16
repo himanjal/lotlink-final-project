@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 3 | Opened 2025-09-03 | Closed 2025-09-04
+Dealership: LotLink Brooklyn (LOT-B)
+Vehicle: 2019 Hyundai Elantra | VIN ZZZ00000000000022 | Vehicle ID 22
+Odometer: 35,585 miles | Customer ID 14
+Concern: TIRES | Total cost USD 154.00 | Status CLOSED
+Summary on file: Inspect tires concerns; routine diagnostic
+Inspection: Measured tread depth and checked pressures.
+Observations: Vibration at highway speed from imbalance.
+Work performed / recommendation: Balanced wheels and advised replacement soon.
+No real customer or vehicle data is present.

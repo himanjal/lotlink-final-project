@@ -1,0 +1,61 @@
+{
+  "code": "azureml:/subscriptions/4073f4d2-221a-4bc6-bb8e-1233f020f2e3/resourceGroups/lotlink/providers/Microsoft.MachineLearningServices/workspaces/lotlink-ml/codes/9484cfae-30cc-4c94-93af-2a48a6613156/versions/1",
+  "command": "python code/run_cloud_analytics.py --root . --out ${{outputs.analytics_results}}",
+  "compute": "azureml:cpu-cluster",
+  "creation_context": {
+    "created_at": "2026-12-03T06:44:24.548574+00:00",
+    "created_by": "Emily Wang",
+    "created_by_type": "CreatedByType.USER"
+  },
+  "description": "Execute prepared SVM and document-retrieval models on cloud CPU compute. Save reproducible results without joining real recall records to fictional VINs.",
+  "display_name": "lotlink-batch-analytics-verified-models",
+  "environment": "azureml:CliV2AnonymousEnvironment:75b68b99a296ecc746d9a8e020c423597ed06a1d135ab1cdc06c17104e08a1e5",
+  "environment_variables": {},
+  "experiment_name": "lotlink-part3-hybrid-analytics",
+  "id": "azureml:/subscriptions/4073f4d2-221a-4bc6-bb8e-1233f020f2e3/resourceGroups/lotlink/providers/Microsoft.MachineLearningServices/workspaces/lotlink-ml/jobs/green_prune_lk40gwx00w",
+  "inputs": {},
+  "name": "green_prune_lk40gwx00w",
+  "outputs": {
+    "analytics_results": {
+      "mode": "rw_mount",
+      "type": "uri_folder"
+    },
+    "default": {
+      "mode": "rw_mount",
+      "path": "azureml://datastores/workspaceartifactstore/ExperimentRun/dcid.green_prune_lk40gwx00w",
+      "type": "uri_folder"
+    }
+  },
+  "parameters": {},
+  "properties": {
+    "ContentSnapshotId": "6d64c47e-14a3-4ec9-b90d-e8797a23bd63",
+    "EndTimeUtc": "2026-12-03 06:58:23",
+    "ProcessInfoFile": "azureml-logs/process_info.json",
+    "ProcessStatusFile": "azureml-logs/process_status.json",
+    "StartTimeUtc": "2026-12-03 06:55:58",
+    "_azureml.ClusterName": "cpu-cluster",
+    "_azureml.ComputeTargetType": "amlctrain"
+  },
+  "queue_settings": {
+    "job_tier": "null"
+  },
+  "resourceGroup": "lotlink",
+  "resources": {
+    "instance_count": 1,
+    "properties": {},
+    "shm_size": "2g"
+  },
+  "services": {
+    "Studio": {
+      "endpoint": "https://ml.azure.com/runs/green_prune_lk40gwx00w?wsid=/subscriptions/4073f4d2-221a-4bc6-bb8e-1233f020f2e3/resourcegroups/lotlink/workspaces/lotlink-ml&tid=a8eec281-aaa3-4dae-ac9b-9a398b9215e7",
+      "type": "Studio"
+    },
+    "Tracking": {
+      "endpoint": "azureml://eastus.api.azureml.ms/mlflow/v1.0/subscriptions/4073f4d2-221a-4bc6-bb8e-1233f020f2e3/resourceGroups/lotlink/providers/Microsoft.MachineLearningServices/workspaces/lotlink-ml?",
+      "type": "Tracking"
+    }
+  },
+  "status": "Completed",
+  "tags": {},
+  "type": "command"
+}

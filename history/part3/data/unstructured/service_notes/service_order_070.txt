@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 70 | Opened 2026-03-16 | Closed 2026-03-20
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2022 Subaru Outback | VIN ZZZ00000000000004 | Vehicle ID 4
+Odometer: 29,572 miles | Customer ID 13
+Concern: BRAKES | Total cost USD 594.00 | Status CLOSED
+Summary on file: Inspect brakes concerns; routine diagnostic
+Inspection: Checked pads, rotors and fluid level.
+Observations: Squeal under light braking, pads glazed.
+Work performed / recommendation: Serviced calipers and fitted pads; advise follow-up if noise returns.
+No real customer or vehicle data is present.

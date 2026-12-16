@@ -1,0 +1,4 @@
+LotLink FICTIONAL vehicle note
+Vehicle demo ID: 3
+Ownership and condition statements are entirely invented.
+This free-text note illustrates documents that do not fit neatly into relational columns.

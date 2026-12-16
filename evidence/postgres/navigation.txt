@@ -1,0 +1,2 @@
+PASS 1440 12 pages, lookup, safety preselection, trade-in, customer filtering and queue navigation
+PASS 390 12 pages, lookup, safety preselection, trade-in, customer filtering and queue navigation

@@ -1,0 +1,13 @@
+LotLink FICTIONAL invoice
+Sale ID: 3 | Date: 2025-06-23
+Dealership: LotLink Brooklyn (LOT-B)
+Customer ID: 10
+Vehicle: 2021 Ford Escape | VIN ZZZ00000000000003 | Inventory ID 37
+
+Line items:
+  Vehicle price        USD 21,228.00
+  Trade-in credit      -USD 7,100.00 (trade-in vehicle ID 37)
+  Net amount due       USD 14,128.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

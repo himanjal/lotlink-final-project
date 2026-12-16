@@ -1,0 +1,13 @@
+id,request_id,actor,role,from_state,to_state,at,detail
+1,1,Sales A,SALES,,PENDING,2026-12-14 22:35:53.382744,Safety screening request created
+2,2,Sales A,SALES,,PENDING,2026-12-14 22:35:55.460975,Safety screening request created
+3,1,Technician A,TECHNICIAN,PENDING,REVIEWED,2026-12-14 22:35:55.478940,Initial evidence reviewed.
+4,1,Manager A,MANAGER,REVIEWED,DEFERRED,2026-12-14 22:35:55.486332,Reopen with latest analytical information.
+5,2,Technician A,TECHNICIAN,PENDING,REVIEWED,2026-12-14 22:35:55.492167,Original archived NHTSA label consulted for the masked classroom example; brake component category corrected. Not VIN verified.
+6,2,Manager A,MANAGER,REVIEWED,DEFERRED,2026-12-14 22:35:55.495676,Further independent VIN verification required; synthetic vehicle cannot be verified.
+7,3,Advisor A,ADVISOR,,PENDING,2026-12-14 22:35:55.520108,New service order and note; review evidence attached
+8,3,Technician B,TECHNICIAN,PENDING,REVIEWED,2026-12-14 22:35:55.534236,Review earlier brake observations; record relevance for service history.
+9,3,Manager B,MANAGER,REVIEWED,COMPLETED,2026-12-14 22:35:55.539745,SIMULATED DISPOSITION ONLY: Simulated service workflow recorded; no actual mechanical diagnosis.
+10,4,Sales B,SALES,,PENDING,2026-12-14 22:35:55.565251,Human-entered proposed sale and trade values; both vehicles screened
+11,4,Technician C,TECHNICIAN,PENDING,REVIEWED,2026-12-14 22:35:55.570111,Both vehicles reviewed using available external and internal records. Classroom simulated findings only.
+12,4,Manager C,MANAGER,REVIEWED,COMPLETED,2026-12-14 22:35:55.580467,SIMULATED DISPOSITION ONLY: Synthetic transaction approval after separate technician review.

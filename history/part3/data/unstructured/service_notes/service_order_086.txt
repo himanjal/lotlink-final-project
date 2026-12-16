@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 86 | Opened 2026-02-21 | Closed 2026-02-22
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2023 Honda CR-V | VIN ZZZ00000000000062 | Vehicle ID 62
+Odometer: 18,024 miles | Customer ID 37
+Concern: SUSPENSION | Total cost USD 623.00 | Status CLOSED
+Summary on file: Inspect suspension concerns; routine diagnostic
+Inspection: Lifted the vehicle and checked bushings and joints.
+Observations: Worn control arm bushing.
+Work performed / recommendation: Fitted a new strut; alignment recommended.
+No real customer or vehicle data is present.

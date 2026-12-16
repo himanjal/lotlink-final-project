@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 4 | Opened 2025-09-14 | Closed 2025-09-16
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2019 Nissan Rogue | VIN ZZZ00000000000029 | Vehicle ID 29
+Odometer: 36,780 miles | Customer ID 21
+Concern: BATTERY | Total cost USD 177.00 | Status CLOSED
+Summary on file: Inspect battery concerns; routine diagnostic
+Inspection: Load-tested the battery and charging system.
+Observations: Corroded terminals and reduced capacity.
+Work performed / recommendation: Replaced the battery and cleaned terminals.
+No real customer or vehicle data is present.

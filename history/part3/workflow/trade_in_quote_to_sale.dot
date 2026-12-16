@@ -1,0 +1,36 @@
+digraph TradeIn {
+ graph [rankdir=TB,bgcolor="white",nodesep=.3,ranksep=.28,pad=.15,fontname="Helvetica"];
+ node [shape=box,style="rounded,filled",fillcolor="#F6F9FC",color="#617F99",fontname="Helvetica",fontsize=10.5,margin="0.12,0.07"];
+ edge [color="#617F99",arrowsize=.7,fontname="Helvetica",fontsize=10];
+ S [shape=circle,label="",width=.22,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ E1 [shape=doublecircle,label="",width=.16,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ E2 [shape=doublecircle,label="",width=.16,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ E3 [shape=doublecircle,label="",width=.16,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ A [label=<<b>Customer</b><br/>Asks to buy a vehicle, possibly with a trade-in>,fillcolor="#E7F0FA"];
+ B [label=<<b>Salesperson</b><br/>Searches customers and source records across all lots (BR8, BR9)>];
+ C [shape=diamond,label="Existing customer\nfound?",fillcolor="#FFF6E2"];
+ D [label=<<b>Salesperson</b><br/>Links the new source record as MATCHED>];
+ D2 [label=<<b>Salesperson</b><br/>Records the entry as PENDING_REVIEW;<br/>the data steward decides later (BR8)>];
+ D3 [label=<<b>Salesperson</b><br/>Creates a new customer and links the source record>];
+ F [label=<<b>Salesperson</b><br/>Confirms the vehicle's open inventory stay (BR2)>];
+ G [shape=diamond,label="Recall verified\nas affected? (BR13)",fillcolor="#FFF6E2"];
+ G2 [label=<<b>Sales manager</b><br/>Holds the vehicle from sale until repaired; no sale>];
+ H [shape=diamond,label="Trade-in\noffered?",fillcolor="#FFF6E2"];
+ I [label=<<b>Salesperson</b><br/>Looks up the trade-in VIN in vehicles; creates it only if new (BR1);<br/>appraises it, using its history from any lot>];
+ J [label=<<b>Salesperson</b><br/>Presents the quote: price and trade-in credit>];
+ K [shape=diamond,label="Customer\naccepts?",fillcolor="#FFF6E2"];
+ K2 [label=<<b>Salesperson</b><br/>Quote is not stored; no Sale row is created>];
+ L [label=<<b>Sales manager</b><br/>Approves the deal>];
+ M [label=<<b>LotLink</b><br/>Records the Sale for the stay and customer (BR5);<br/>only one live sale per stay (partial unique index)>,fillcolor="#FFF4D6"];
+ N [label=<<b>LotLink</b><br/>Closes the sold stay: departure date, status SOLD (BR2, BR3)>,fillcolor="#FFF4D6"];
+ O [shape=diamond,label="Trade-in\ntaken?",fillcolor="#FFF6E2"];
+ P [label=<<b>LotLink</b><br/>Records the TradeIn (BR6) and opens a new inventory stay<br/>with acquisition type TRADE_IN>,fillcolor="#FFF4D6"];
+ Q [label=<<b>LotLink</b><br/>Stores the invoice in Azure; adds a documents row<br/>with blob_path and sha256 (BR10, BR11)>,fillcolor="#E9F7F1"];
+ S->A->B->C;
+ C->D[label=" yes"]; C->D2[label=" uncertain"]; C->D3[label=" no"];
+ D->F; D2->F; D3->F;
+ F->G; G->G2[label=" yes"]; G2->E1; G->H[label=" no"];
+ H->I[label=" yes"]; H->J[label=" no"]; I->J;
+ J->K; K->K2[label=" no"]; K2->E2; K->L[label=" yes"];
+ L->M->N->O; O->P[label=" yes"]; O->Q[label=" no"]; P->Q; Q->E3;
+}

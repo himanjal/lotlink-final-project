@@ -1,0 +1,189 @@
+{
+  "backend": "sqlite",
+  "method": "Actual query plans for indexed application joins. No synthetic before/after performance claim.",
+  "plans": {
+    "prior_service_lookup": {
+      "sql": "SELECT service_orders.service_order_id, documents.document_id, documents.blob_path \nFROM service_orders JOIN documents ON documents.service_order_id = service_orders.service_order_id \nWHERE service_orders.vehicle_id = 8 AND service_orders.opened_on < '2026-12-15' AND documents.mime_type = 'text/plain' ORDER BY service_orders.opened_on DESC",
+      "plan": [
+        [
+          5,
+          0,
+          46,
+          "SEARCH service_orders USING COVERING INDEX ix_service_vehicle_open (vehicle_id=? AND opened_on<?)"
+        ],
+        [
+          11,
+          0,
+          60,
+          "SEARCH documents USING INDEX ix_documents_service_order (service_order_id=?)"
+        ]
+      ],
+      "returned_rows": 2,
+      "single_execution_wall_ms": 1.8869
+    },
+    "external_candidate_lookup": {
+      "sql": "SELECT external_campaigns.campaign_no, defect_predictions.category \nFROM external_campaigns JOIN (SELECT external_campaigns.campaign_no AS campaign_no, max(external_campaigns.dataset_id) AS max_id \nFROM external_campaigns GROUP BY external_campaigns.campaign_no) AS anon_1 ON external_campaigns.campaign_no = anon_1.campaign_no AND external_campaigns.dataset_id = anon_1.max_id JOIN external_applicability ON external_applicability.campaign_id = external_campaigns.id JOIN defect_predictions ON defect_predictions.campaign_id = external_campaigns.id AND defect_predictions.model_id = 2 \nWHERE external_applicability.make_key = 'FORD' AND external_applicability.model_key = 'ESCAPE' AND external_applicability.model_year = 2022 AND external_campaigns.published_on <= '2026-12-15'",
+      "plan": [
+        [
+          2,
+          0,
+          0,
+          "CO-ROUTINE anon_1"
+        ],
+        [
+          8,
+          2,
+          211,
+          "SCAN external_campaigns USING COVERING INDEX ix_v4_campaign_version"
+        ],
+        [
+          45,
+          0,
+          61,
+          "SEARCH external_applicability USING INDEX ix_v4_applicability_ymm (make_key=? AND model_key=? AND model_year=?)"
+        ],
+        [
+          52,
+          0,
+          45,
+          "SEARCH external_campaigns USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          57,
+          0,
+          46,
+          "SEARCH defect_predictions USING INDEX sqlite_autoindex_defect_predictions_1 (campaign_id=? AND model_id=?)"
+        ],
+        [
+          68,
+          0,
+          0,
+          "BLOOM FILTER ON anon_1 (campaign_no=?)"
+        ],
+        [
+          80,
+          0,
+          47,
+          "SEARCH anon_1 USING AUTOMATIC COVERING INDEX (campaign_no=?)"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 4.555
+    },
+    "request_evidence_join": {
+      "sql": "SELECT review_evidence.id, review_evidence.request_id, review_evidence.campaign_id, review_evidence.prediction_id, review_evidence.screened_vehicle_id, review_evidence.route_category, review_evidence.route_basis, review_evidence.reviewed_category, review_evidence.review_note, external_campaigns.id AS id_1, external_campaigns.dataset_id, external_campaigns.campaign_no, external_campaigns.published_on, external_campaigns.defect, external_campaigns.consequence, external_campaigns.remedy, external_campaigns.source_labels, external_campaigns.authoritative_category, external_campaigns.safety_flags, defect_predictions.id AS id_2, defect_predictions.campaign_id AS campaign_id_1, defect_predictions.model_id, defect_predictions.category, defect_predictions.created_at \nFROM review_evidence JOIN external_campaigns ON external_campaigns.id = review_evidence.campaign_id JOIN defect_predictions ON defect_predictions.id = review_evidence.prediction_id \nWHERE review_evidence.request_id = 2",
+      "plan": [
+        [
+          6,
+          0,
+          61,
+          "SEARCH review_evidence USING INDEX sqlite_autoindex_review_evidence_1 (request_id=?)"
+        ],
+        [
+          11,
+          0,
+          45,
+          "SEARCH external_campaigns USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          14,
+          0,
+          45,
+          "SEARCH defect_predictions USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 3.2483
+    },
+    "decision_effectiveness": {
+      "sql": "SELECT count(*) AS eligible, count(anon_1.score) AS rated, avg(anon_1.score) AS mean, count(CASE WHEN (anon_1.suitability = 'YES') THEN 1 END) AS fit, count(CASE WHEN anon_1.influenced THEN 1 END) AS influenced, count(anon_1.outcome) AS assessed, count(CASE WHEN (anon_1.outcome = 'SUPPORTED') THEN 1 END) AS supported, sum(anon_1.reviewed) AS reviewed, sum(anon_1.changed) AS changed \nFROM (SELECT workflow_requests.id AS id, workflow_requests.kind AS kind, workflow_requests.state AS state, dealerships.dealership_name AS dealer, model_versions.name AS model, anon_2.at AS at, CASE WHEN (anon_3.ml > 0) THEN 'Includes ML' WHEN (anon_3.manual > 0) THEN 'Manual / official' ELSE 'Official only' END AS source, anon_3.reviewed AS reviewed, anon_3.changed AS changed, decision_feedback.usefulness_score AS score, decision_feedback.suitability AS suitability, decision_feedback.influenced AS influenced, decision_feedback.outcome AS outcome \nFROM workflow_requests JOIN (SELECT review_evidence.request_id AS request_id, count(CASE WHEN (review_evidence.route_basis = 'ML_TEXT_ONLY' AND review_evidence.reviewed_category IS NOT NULL) THEN 1 END) AS reviewed, count(CASE WHEN (review_evidence.route_basis = 'ML_TEXT_ONLY' AND review_evidence.reviewed_category != review_evidence.route_category) THEN 1 END) AS changed, count(CASE WHEN (review_evidence.route_basis = 'ML_TEXT_ONLY') THEN 1 END) AS ml, count(CASE WHEN (review_evidence.route_basis = 'AMBIGUOUS_SOURCE_LABEL') THEN 1 END) AS manual \nFROM review_evidence GROUP BY review_evidence.request_id) AS anon_3 ON anon_3.request_id = workflow_requests.id JOIN (SELECT workflow_events.request_id AS request_id, max(workflow_events.at) AS at \nFROM workflow_events \nWHERE workflow_events.role = 'MANAGER' AND workflow_events.to_state IN ('COMPLETED', 'DEFERRED') GROUP BY workflow_events.request_id) AS anon_2 ON anon_2.request_id = workflow_requests.id JOIN dealerships ON dealerships.dealership_id = workflow_requests.dealership_id LEFT OUTER JOIN model_versions ON model_versions.id = workflow_requests.model_id LEFT OUTER JOIN decision_feedback ON decision_feedback.request_id = workflow_requests.id \nWHERE workflow_requests.state IN ('COMPLETED', 'DEFERRED')) AS anon_1",
+      "plan": [
+        [
+          2,
+          0,
+          0,
+          "CO-ROUTINE anon_3"
+        ],
+        [
+          9,
+          2,
+          223,
+          "SCAN review_evidence USING INDEX sqlite_autoindex_review_evidence_1"
+        ],
+        [
+          72,
+          0,
+          0,
+          "MATERIALIZE anon_2"
+        ],
+        [
+          80,
+          72,
+          62,
+          "SEARCH workflow_events USING INDEX ix_v4_manager_date (role=?)"
+        ],
+        [
+          88,
+          72,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ],
+        [
+          135,
+          0,
+          72,
+          "SEARCH workflow_requests USING INDEX ix_v4_workflow_state_kind (state=?)"
+        ],
+        [
+          154,
+          0,
+          45,
+          "SEARCH dealerships USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          159,
+          0,
+          0,
+          "BLOOM FILTER ON anon_3 (request_id=?)"
+        ],
+        [
+          174,
+          0,
+          47,
+          "SEARCH anon_3 USING AUTOMATIC COVERING INDEX (request_id=?)"
+        ],
+        [
+          183,
+          0,
+          0,
+          "BLOOM FILTER ON anon_2 (request_id=?)"
+        ],
+        [
+          193,
+          0,
+          47,
+          "SEARCH anon_2 USING AUTOMATIC COVERING INDEX (request_id=?)"
+        ],
+        [
+          198,
+          0,
+          45,
+          "SEARCH model_versions USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN"
+        ],
+        [
+          203,
+          0,
+          46,
+          "SEARCH decision_feedback USING INDEX sqlite_autoindex_decision_feedback_1 (request_id=?) LEFT-JOIN"
+        ]
+      ],
+      "returned_rows": 1,
+      "single_execution_wall_ms": 7.5842
+    }
+  },
+  "request_detail_orm": {
+    "select_count": 7,
+    "status_code": 200,
+    "design": "Batch joins for all campaign evidence and notes; no query per campaign."
+  }
+}

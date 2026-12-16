@@ -1,0 +1,4 @@
+dealership_id,dealership_code,dealership_name,city,state_code,opened_on,status
+1,LOT-A,LotLink Queens,Queens,NY,2023-06-01,ACTIVE
+2,LOT-B,LotLink Brooklyn,Brooklyn,NY,2023-09-12,ACTIVE
+3,LOT-C,LotLink Jersey City,Jersey City,NJ,2024-02-01,ACTIVE

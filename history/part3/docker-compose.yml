@@ -1,0 +1,29 @@
+# Start with: docker compose up -d
+# In a demo environment only. Set an actual password via env, never hardcode production credentials.
+services:
+  db:
+    image: postgres:17
+    container_name: lotlink-part3-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lotlink
+      POSTGRES_PASSWORD: ${LOTLINK_DB_PASSWORD:-replace-this-demo-password}
+      POSTGRES_DB: lotlink
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - lotlink_pgdata:/var/lib/postgresql/data
+      - ./sql/00_lotlink_schema.sql:/docker-entrypoint-initdb.d/00_lotlink_schema.sql:ro
+      - ./sql/01_load_data.sql:/docker-entrypoint-initdb.d/01_load_data.sql:ro
+      - ./sql/02_physical_extensions.sql:/docker-entrypoint-initdb.d/02_physical_extensions.sql:ro
+      - ./sql/03_load_analytics.sql:/docker-entrypoint-initdb.d/03_load_analytics.sql:ro
+      - ./data/raw/synthetic:/imports:ro
+      - ./data/analytics_holdout_predictions.csv:/analytics/analytics_holdout_predictions.csv:ro
+      - ./data/analytics_service_suggestions.csv:/analytics/analytics_service_suggestions.csv:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lotlink -d lotlink"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  lotlink_pgdata:

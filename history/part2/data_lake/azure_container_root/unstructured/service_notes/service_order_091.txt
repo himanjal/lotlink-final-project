@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 91 | Opened 2026-04-18 | Closed 2026-04-19
+Dealership: LotLink Queens (LOT-A)
+Vehicle: 2018 Toyota RAV4 | VIN ZZZ00000000000007 | Vehicle ID 7
+Odometer: 53,145 miles | Customer ID 22
+Concern: SUSPENSION | Total cost USD 322.00 | Status CLOSED
+Summary on file: Repeat suspension reported; review prior service notes
+Cross-location history: service order 67 on 2026-01-14 at LotLink Jersey City covered the same concern; this looks like a repeat concern.
+Inspection: Lifted the vehicle and checked bushings and joints.
+Observations: Worn control arm bushing.
+Work performed / recommendation: Replaced the worn link and torqued fasteners.
+No real customer or vehicle data is present.

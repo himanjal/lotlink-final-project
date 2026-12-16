@@ -1,0 +1,73 @@
+SET
+ event_date |    event_type     |   dealership_name   | event_id |   detail    
+------------+-------------------+---------------------+----------+-------------
+ 2025-04-10 | INVENTORY_ARRIVAL | LotLink Jersey City |        8 | TRANSFERRED
+ 2025-06-11 | INVENTORY_ARRIVAL | LotLink Queens      |       42 | SOLD
+ 2025-06-11 | TRANSFER          | LotLink Queens      |        8 | from 3 to 1
+ 2025-08-27 | SALE              | LotLink Queens      |        8 | COMPLETED
+ 2025-10-04 | SERVICE           | LotLink Brooklyn    |        1 | BRAKES
+ 2025-10-17 | SERVICE           | LotLink Jersey City |        7 | BRAKES
+ 2025-12-22 | SERVICE           | LotLink Jersey City |       13 | ELECTRICAL
+ 2026-01-15 | SERVICE           | LotLink Jersey City |        2 | BRAKES
+ 2026-02-26 | SERVICE           | LotLink Jersey City |       19 | TIRES
+ 2026-05-03 | SERVICE           | LotLink Jersey City |       25 | BRAKES
+ 2026-07-08 | SERVICE           | LotLink Jersey City |       31 | BRAKES
+ 2026-09-09 | SERVICE           | LotLink Brooklyn    |       80 | ELECTRICAL
+(12 rows)
+
+   dealership_name   | inventory_stays | mean_days_in_stay | max_days_in_stay 
+---------------------+-----------------+-------------------+------------------
+ LotLink Queens      |              35 |              85.5 |              338
+ LotLink Brooklyn    |              34 |              81.6 |              306
+ LotLink Jersey City |              29 |              96.8 |              375
+(3 rows)
+
+ service_order_id | vehicle_id | opened_on  |                    blob_path                     | mime_type  |                              sha256                              
+------------------+------------+------------+--------------------------------------------------+------------+------------------------------------------------------------------
+                1 |          8 | 2025-10-04 | unstructured/service_notes/service_order_001.txt | text/plain | 1bcbd8f61b3888e157d48e9a38181de46c779239ff5e9e993cb653b04a0484e4
+(1 row)
+
+ later_id | earlier_id | vehicle_id | concern_code | earlier_date | later_date 
+----------+------------+------------+--------------+--------------+------------
+        7 |          1 |          8 | BRAKES       | 2025-10-04   | 2025-10-17
+        2 |          1 |          8 | BRAKES       | 2025-10-04   | 2026-01-15
+        2 |          7 |          8 | BRAKES       | 2025-10-17   | 2026-01-15
+       25 |          1 |          8 | BRAKES       | 2025-10-04   | 2026-05-03
+       25 |          7 |          8 | BRAKES       | 2025-10-17   | 2026-05-03
+       25 |          2 |          8 | BRAKES       | 2026-01-15   | 2026-05-03
+       31 |         25 |          8 | BRAKES       | 2026-05-03   | 2026-07-08
+       31 |          7 |          8 | BRAKES       | 2025-10-17   | 2026-07-08
+       31 |          2 |          8 | BRAKES       | 2026-01-15   | 2026-07-08
+       31 |          1 |          8 | BRAKES       | 2025-10-04   | 2026-07-08
+       80 |         13 |          8 | ELECTRICAL   | 2025-12-22   | 2026-09-09
+(11 rows)
+
+ nhtsa_campaign_number |    predicted_category     |  model_version   | evaluation_partition 
+-----------------------+---------------------------+------------------+----------------------
+ 19V567000             | OCCUPANT_SAFETY           | lotlink-nhtsa-v2 | HOLDOUT
+ 19V576000             | EQUIPMENT_BODY_VISIBILITY | lotlink-nhtsa-v2 | HOLDOUT
+ 19V720000             | CHASSIS_BRAKES            | lotlink-nhtsa-v2 | HOLDOUT
+ 20V064000             | POWERTRAIN_FUEL           | lotlink-nhtsa-v2 | HOLDOUT
+ 20V218000             | POWERTRAIN_FUEL           | lotlink-nhtsa-v2 | HOLDOUT
+ 20V734000             | OCCUPANT_SAFETY           | lotlink-nhtsa-v2 | HOLDOUT
+ 21V00M000             | OCCUPANT_SAFETY           | lotlink-nhtsa-v2 | HOLDOUT
+ 21V215000             | POWERTRAIN_FUEL           | lotlink-nhtsa-v2 | HOLDOUT
+ 21V625000             | POWERTRAIN_FUEL           | lotlink-nhtsa-v2 | HOLDOUT
+ 21V922000             | ELECTRONICS_ASSISTANCE    | lotlink-nhtsa-v2 | HOLDOUT
+(10 rows)
+
+ query_service_order_id | prior_service_order_id | similarity_score | review_status | prior_date |               prior_document_path                
+------------------------+------------------------+------------------+---------------+------------+--------------------------------------------------
+                      2 |                      1 |          0.31652 | PENDING       | 2025-10-04 | unstructured/service_notes/service_order_001.txt
+(1 row)
+
+ query_order | earlier_order | vehicle_id |  query_dealership   |  prior_dealership   | query_date | earlier_date | earlier_structured_concern | similarity_score |                earlier_note_blob                 | review_status 
+-------------+---------------+------------+---------------------+---------------------+------------+--------------+----------------------------+------------------+--------------------------------------------------+---------------
+           2 |             1 |          8 | LotLink Jersey City | LotLink Brooklyn    | 2026-01-15 | 2025-10-04   | BRAKES                     |          0.31652 | unstructured/service_notes/service_order_001.txt | PENDING
+          66 |            64 |          3 | LotLink Jersey City | LotLink Queens      | 2025-12-21 | 2025-10-17   | BATTERY                    |          0.08429 | unstructured/service_notes/service_order_064.txt | PENDING
+          87 |            66 |          3 | LotLink Queens      | LotLink Jersey City | 2026-02-23 | 2025-12-21   | BATTERY                    |          0.01981 | unstructured/service_notes/service_order_066.txt | PENDING
+          87 |            64 |          3 | LotLink Queens      | LotLink Queens      | 2026-02-23 | 2025-10-17   | BATTERY                    |          0.00958 | unstructured/service_notes/service_order_064.txt | PENDING
+          89 |            85 |         10 | LotLink Queens      | LotLink Jersey City | 2026-03-27 | 2026-01-04   | BATTERY                    |          1.00000 | unstructured/service_notes/service_order_085.txt | PENDING
+         110 |             4 |         29 | LotLink Jersey City | LotLink Jersey City | 2026-08-08 | 2025-09-14   | BATTERY                    |          0.38975 | unstructured/service_notes/service_order_004.txt | PENDING
+(6 rows)
+

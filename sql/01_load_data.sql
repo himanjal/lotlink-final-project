@@ -1,0 +1,46 @@
+-- LotLink Part III: load 675 validated synthetic records into PostgreSQL
+-- Run after 00_lotlink_schema.sql, as the container bootstrap superuser.
+BEGIN;
+SET search_path TO lotlink, public;
+COPY lotlink.dealerships ("dealership_id", "dealership_code", "dealership_name", "city", "state_code", "opened_on", "status") FROM '/imports/dealerships.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.dealerships','dealership_id'),(SELECT MAX(dealership_id) FROM lotlink.dealerships),true);
+COPY lotlink.source_systems ("source_system_id", "source_name", "source_kind", "dealership_id", "file_format", "is_synthetic", "source_url", "data_owner", "notes") FROM '/imports/source_systems.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.source_systems','source_system_id'),(SELECT MAX(source_system_id) FROM lotlink.source_systems),true);
+COPY lotlink.customers ("customer_id", "first_name", "last_name", "email", "phone", "created_on", "customer_status") FROM '/imports/customers.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.customers','customer_id'),(SELECT MAX(customer_id) FROM lotlink.customers),true);
+COPY lotlink.vehicles ("vehicle_id", "vin", "make", "model", "model_year", "trim", "body_style", "fuel_type", "created_on") FROM '/imports/vehicles.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.vehicles','vehicle_id'),(SELECT MAX(vehicle_id) FROM lotlink.vehicles),true);
+COPY lotlink.customer_source_records ("customer_source_record_id", "customer_id", "source_system_id", "source_customer_key", "raw_first_name", "raw_last_name", "raw_email", "match_status", "captured_at") FROM '/imports/customer_source_records.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.customer_source_records','customer_source_record_id'),(SELECT MAX(customer_source_record_id) FROM lotlink.customer_source_records),true);
+COPY lotlink.inventory_records ("inventory_id", "vehicle_id", "dealership_id", "source_system_id", "arrival_date", "departure_date", "inventory_status", "acquisition_type", "acquisition_cost", "asking_price") FROM '/imports/inventory_records.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.inventory_records','inventory_id'),(SELECT MAX(inventory_id) FROM lotlink.inventory_records),true);
+COPY lotlink.vehicle_transfers ("transfer_id", "vehicle_id", "from_dealership_id", "to_dealership_id", "transfer_date", "reason", "transfer_status") FROM '/imports/vehicle_transfers.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.vehicle_transfers','transfer_id'),(SELECT MAX(transfer_id) FROM lotlink.vehicle_transfers),true);
+COPY lotlink.sales ("sale_id", "inventory_id", "customer_id", "source_system_id", "sale_date", "sale_price", "sale_status") FROM '/imports/sales.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.sales','sale_id'),(SELECT MAX(sale_id) FROM lotlink.sales),true);
+COPY lotlink.trade_ins ("trade_in_id", "sale_id", "trade_in_vehicle_id", "appraisal_amount", "credit_amount", "received_on") FROM '/imports/trade_ins.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.trade_ins','trade_in_id'),(SELECT MAX(trade_in_id) FROM lotlink.trade_ins),true);
+COPY lotlink.service_orders ("service_order_id", "vehicle_id", "dealership_id", "customer_id", "source_system_id", "opened_on", "closed_on", "odometer_miles", "concern_code", "service_summary", "total_cost", "service_status") FROM '/imports/service_orders.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.service_orders','service_order_id'),(SELECT MAX(service_order_id) FROM lotlink.service_orders),true);
+COPY lotlink.documents ("document_id", "source_system_id", "sale_id", "service_order_id", "vehicle_id", "blob_path", "file_name", "mime_type", "uploaded_at", "sha256", "is_synthetic") FROM '/imports/documents.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.documents','document_id'),(SELECT MAX(document_id) FROM lotlink.documents),true);
+COPY lotlink.recall_campaigns ("recall_campaign_id", "campaign_number", "make", "model", "model_year_start", "model_year_end", "component", "summary", "published_on", "source_system_id", "is_synthetic") FROM '/imports/recall_campaigns.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.recall_campaigns','recall_campaign_id'),(SELECT MAX(recall_campaign_id) FROM lotlink.recall_campaigns),true);
+COPY lotlink.vehicle_recall_matches ("vehicle_recall_match_id", "vehicle_id", "recall_campaign_id", "match_basis", "verification_status", "checked_on", "notes") FROM '/imports/vehicle_recall_matches.csv' WITH (FORMAT csv, HEADER true, NULL '');
+SELECT setval(pg_get_serial_sequence('lotlink.vehicle_recall_matches','vehicle_recall_match_id'),(SELECT MAX(vehicle_recall_match_id) FROM lotlink.vehicle_recall_matches),true);
+COMMIT;
+ANALYZE;
+-- Explicit row counts check against the supplied synthetic data.
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.dealerships) <> 3 THEN RAISE EXCEPTION 'Unexpected row count: dealerships'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.source_systems) <> 6 THEN RAISE EXCEPTION 'Unexpected row count: source_systems'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.customers) <> 58 THEN RAISE EXCEPTION 'Unexpected row count: customers'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.vehicles) <> 83 THEN RAISE EXCEPTION 'Unexpected row count: vehicles'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.customer_source_records) <> 131 THEN RAISE EXCEPTION 'Unexpected row count: customer_source_records'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.inventory_records) <> 98 THEN RAISE EXCEPTION 'Unexpected row count: inventory_records'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.vehicle_transfers) <> 18 THEN RAISE EXCEPTION 'Unexpected row count: vehicle_transfers'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.sales) <> 63 THEN RAISE EXCEPTION 'Unexpected row count: sales'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.trade_ins) <> 9 THEN RAISE EXCEPTION 'Unexpected row count: trade_ins'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.service_orders) <> 127 THEN RAISE EXCEPTION 'Unexpected row count: service_orders'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.documents) <> 42 THEN RAISE EXCEPTION 'Unexpected row count: documents'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.recall_campaigns) <> 6 THEN RAISE EXCEPTION 'Unexpected row count: recall_campaigns'; END IF; END $$;
+DO $$ BEGIN IF (SELECT COUNT(*) FROM lotlink.vehicle_recall_matches) <> 31 THEN RAISE EXCEPTION 'Unexpected row count: vehicle_recall_matches'; END IF; END $$;

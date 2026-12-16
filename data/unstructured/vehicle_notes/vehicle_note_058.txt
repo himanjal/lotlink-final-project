@@ -1,0 +1,4 @@
+LotLink FICTIONAL vehicle note
+Vehicle: DEMO-Vehicle-58
+Note: Free-text condition and history note kept outside the relational tables.
+No real customer or vehicle data is present.

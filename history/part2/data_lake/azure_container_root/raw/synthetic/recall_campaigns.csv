@@ -1,0 +1,7 @@
+recall_campaign_id,campaign_number,make,model,model_year_start,model_year_end,component,summary,published_on,source_system_id,is_synthetic
+1,DEMO-RCL-001,Toyota,Camry,2018,2025,AIR_BAG,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Toyota Camry,2025-02-20,5,True
+2,DEMO-RCL-002,Honda,Civic,2018,2025,BRAKES,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Honda Civic,2025-03-11,5,True
+3,DEMO-RCL-003,Ford,Escape,2018,2025,STEERING,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Ford Escape,2025-03-30,5,True
+4,DEMO-RCL-004,Subaru,Outback,2018,2025,FUEL_SYSTEM,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Subaru Outback,2025-04-18,5,True
+5,DEMO-RCL-005,Nissan,Rogue,2018,2025,ELECTRICAL,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Nissan Rogue,2025-05-07,5,True
+6,DEMO-RCL-006,Hyundai,Elantra,2018,2025,LIGHTS,SYNTHETIC TRAINING DATA ONLY: fictional service campaign for Hyundai Elantra,2025-05-26,5,True

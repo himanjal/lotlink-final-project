@@ -1,0 +1,44 @@
+Timing is on.
+SELECT 127000
+Time: 49.827 ms
+ANALYZE
+Time: 56.284 ms
+BEFORE: no index on expanded temporary benchmark
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2756.23..2756.28 rows=20 width=17) (actual time=8.542..8.549 rows=20 loops=1)
+   Buffers: local hit=960
+   ->  Sort  (cost=2756.23..2775.84 rows=7844 width=17) (actual time=8.540..8.542 rows=20 loops=1)
+         Sort Key: opened_on DESC
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: local hit=960
+         ->  Seq Scan on service_orders_benchmark  (cost=0.00..2547.50 rows=7844 width=17) (actual time=0.008..7.559 rows=8000 loops=1)
+               Filter: (vehicle_id = 8)
+               Rows Removed by Filter: 119000
+               Buffers: local hit=960
+ Planning:
+   Buffers: shared hit=30
+ Planning Time: 0.132 ms
+ Execution Time: 8.567 ms
+(14 rows)
+
+Time: 9.468 ms
+CREATE INDEX
+Time: 73.685 ms
+ANALYZE
+Time: 52.622 ms
+AFTER: vehicle and date composite index on expanded temporary benchmark
+                                                                          QUERY PLAN                                                                           
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..10.07 rows=20 width=17) (actual time=0.019..0.030 rows=20 loops=1)
+   Buffers: local hit=19 read=2
+   ->  Index Scan using benchmark_vehicle_date on service_orders_benchmark  (cost=0.29..4014.57 rows=8208 width=17) (actual time=0.018..0.027 rows=20 loops=1)
+         Index Cond: (vehicle_id = 8)
+         Buffers: local hit=19 read=2
+ Planning:
+   Buffers: shared hit=18, local read=1
+ Planning Time: 0.166 ms
+ Execution Time: 0.043 ms
+(9 rows)
+
+Time: 0.478 ms

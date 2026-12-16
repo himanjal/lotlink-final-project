@@ -1,0 +1,16 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ vision [label="Vision: connected, traceable vehicle and customer decisions",fillcolor="#d9e9f0"];
+ policy [label="Principles: preserve history | validate data | human accountability",fillcolor="#e4f2ed"];
+ vision -> policy;
+ subgraph cluster_value {label="Primary business capabilities";color="#a8bbc6"; inv [label="Product & inventory
+Vehicle lifecycle / availability"]; sale [label="Sales & customer
+Returning customer / trade-in"]; service [label="Service
+Investigate recurring concerns"]; {rank=same;inv;sale;service}}
+ policy -> inv;policy -> sale;policy -> service;
+ risk [label="Safety & risk review
+Screening, decision and outcome review",fillcolor="#e4f2ed"]; steward [label="Shared enterprise operations
+Identity / provenance / model governance",fillcolor="#e4f2ed"];
+ inv -> risk;sale -> risk;service -> risk;risk -> steward;
+
+}

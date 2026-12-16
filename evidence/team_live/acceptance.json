@@ -1,0 +1,696 @@
+{
+  "environment": {
+    "database": "PostgreSQL",
+    "storage": "azure",
+    "historical_replay": true
+  },
+  "checks": [
+    {
+      "check": "Fresh workflow and external state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All original operational rows preserved",
+      "passed": true,
+      "detail": {
+        "dealerships": 3,
+        "source_systems": 6,
+        "customers": 58,
+        "customer_source_records": 131,
+        "vehicles": 83,
+        "inventory_records": 98,
+        "vehicle_transfers": 18,
+        "sales": 63,
+        "trade_ins": 9,
+        "service_orders": 127,
+        "documents": 42,
+        "recall_campaigns": 6,
+        "vehicle_recall_matches": 31
+      }
+    },
+    {
+      "check": "Independent worker publishes initial 76 campaigns",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /new/safety",
+      "passed": true,
+      "detail": "/requests/1"
+    },
+    {
+      "check": "Withheld campaign absent from initial request",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Independent worker detects and publishes second arrival",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Two source versions published",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Actual retraining produced versioned candidate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Exactly one active model",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Gate campaigns excluded from candidate fit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Both model artifacts integrity verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All latest campaigns have active predictions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /new/safety",
+      "passed": true,
+      "detail": "/requests/2"
+    },
+    {
+      "check": "New request uses newly published campaign",
+      "passed": true,
+      "detail": {
+        "id": 33,
+        "campaign": "21V922000",
+        "predicted": "ELECTRONICS_ASSISTANCE",
+        "route_basis": "ML_TEXT_ONLY",
+        "withheld_true_category": "CHASSIS_BRAKES",
+        "source_label_masked": true,
+        "reviewed_category": "CHASSIS_BRAKES"
+      }
+    },
+    {
+      "check": "Source labels take precedence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Prior request evidence unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Campaign-specific ML task is visible in suggested specialty queue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/1/review",
+      "passed": true,
+      "detail": "/requests/1"
+    },
+    {
+      "check": "Stale safety request prevented from completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/1/disposition",
+      "passed": true,
+      "detail": "/requests/1"
+    },
+    {
+      "check": "HTTP transaction /requests/2/review",
+      "passed": true,
+      "detail": "/requests/2"
+    },
+    {
+      "check": "HTTP transaction /requests/2/disposition",
+      "passed": true,
+      "detail": "/requests/2"
+    },
+    {
+      "check": "Human correction persisted separately from prediction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /new/service",
+      "passed": true,
+      "detail": "/requests/3"
+    },
+    {
+      "check": "Dynamic service order persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Earlier same-vehicle notes retrieved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Brooklyn prior note accessible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "New note linked and verified against actual storage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Manager cannot bypass technician review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/3/review",
+      "passed": true,
+      "detail": "/requests/3"
+    },
+    {
+      "check": "HTTP transaction /requests/3/disposition",
+      "passed": true,
+      "detail": "/requests/3"
+    },
+    {
+      "check": "Service order closed with recorded workflow history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Human note relevance persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /new/trade",
+      "passed": true,
+      "detail": "/requests/4"
+    },
+    {
+      "check": "HTTP transaction /requests/4/review",
+      "passed": true,
+      "detail": "/requests/4"
+    },
+    {
+      "check": "HTTP transaction /requests/4/disposition",
+      "passed": true,
+      "detail": "/requests/4"
+    },
+    {
+      "check": "Trade-in atomically persists sale, credit and acquisition",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Duplicate completion rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Decreasing odometer rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Duplicate data replay skipped",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Malformed source recorded as failed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rejected input is not retried",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Previous published information preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Only expected operational mutations",
+      "passed": true,
+      "detail": {
+        "dealerships": 3,
+        "source_systems": 6,
+        "customers": 58,
+        "customer_source_records": 131,
+        "vehicles": 83,
+        "inventory_records": 99,
+        "vehicle_transfers": 18,
+        "sales": 64,
+        "trade_ins": 10,
+        "service_orders": 128,
+        "documents": 43,
+        "recall_campaigns": 6,
+        "vehicle_recall_matches": 31
+      }
+    },
+    {
+      "check": "Rendered page /",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /vehicles/8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /customers/1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /queue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /pipeline",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /requests/3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /requests/2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /requests/4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Rendered page /documents/43",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 excludes unscored decisions from average",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 blocks outcome before feedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 blocks invalid score",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/2/feedback",
+      "passed": true,
+      "detail": "/requests/2"
+    },
+    {
+      "check": "AP2 blocks duplicate rating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 requires follow-up evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/2/outcome",
+      "passed": true,
+      "detail": "/requests/2"
+    },
+    {
+      "check": "AP2 preserves first outcome",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTTP transaction /requests/1/feedback",
+      "passed": true,
+      "detail": "/requests/1"
+    },
+    {
+      "check": "AP2 scores one decision per request despite many campaigns",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 pending outcome excluded from support rate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 isolates ML exposure and corrections",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 version filter isolates prior rating",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 date and empty groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AP2 dashboard shows mean and outcome basis",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 68,
+  "total": 68,
+  "results": {
+    "baseline_counts": {
+      "dealerships": 3,
+      "source_systems": 6,
+      "customers": 58,
+      "customer_source_records": 131,
+      "vehicles": 83,
+      "inventory_records": 98,
+      "vehicle_transfers": 18,
+      "sales": 63,
+      "trade_ins": 9,
+      "service_orders": 127,
+      "documents": 42,
+      "recall_campaigns": 6,
+      "vehicle_recall_matches": 31
+    },
+    "database_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "staging": {
+      "initial_rows": 702,
+      "update_rows": 221,
+      "masked_campaign": "21V922000",
+      "kind": "historical replay; not new collection or independent test"
+    },
+    "pre_request": 1,
+    "pre_route": "ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL",
+    "pre_candidates": 14,
+    "publication_runs": [
+      {
+        "status": "PUBLISHED",
+        "dataset_id": 1,
+        "rows": 702,
+        "incoming_campaigns": 76,
+        "latest_campaigns": 76,
+        "active_model": "part3-evaluated-76-replay",
+        "new_predictions": 76,
+        "retrain": "deferred: fewer than two new eligible campaigns per class",
+        "eligible": 0
+      },
+      {
+        "status": "PUBLISHED",
+        "dataset_id": 2,
+        "rows": 221,
+        "incoming_campaigns": 26,
+        "latest_campaigns": 102,
+        "active_model": "v4-ef9ae73d62a2b213",
+        "new_predictions": 102,
+        "retrain": "candidate promoted",
+        "evaluation": "exploratory replay, previously inspected campaigns",
+        "new_training_ids": [
+          "19V567000",
+          "20V064000",
+          "20V218000",
+          "22V413000",
+          "22V712000",
+          "22V859000",
+          "23V158000",
+          "23V430000",
+          "24V154000",
+          "24V308000",
+          "24V954000",
+          "26V011000",
+          "26V123000"
+        ],
+        "gate_ids": [
+          "19V576000",
+          "19V720000",
+          "21V00M000",
+          "21V215000",
+          "21V625000",
+          "22V354000",
+          "22V380000",
+          "23V092000",
+          "25V829000"
+        ],
+        "reserved_ids": [
+          "19V576000",
+          "19V720000",
+          "21V00M000",
+          "21V215000",
+          "21V625000",
+          "22V354000",
+          "22V380000",
+          "23V092000",
+          "25V829000"
+        ],
+        "baseline_macro_f1": 0.6599999999999999,
+        "candidate_macro_f1": 0.6599999999999999,
+        "baseline_accuracy": 0.7777777777777778,
+        "candidate_accuracy": 0.7777777777777778,
+        "baseline_brake_recall": 1.0,
+        "candidate_brake_recall": 1.0,
+        "train_n": 89,
+        "gate_n": 9,
+        "original_snapshot_sha256": "89bbfbc27018f7808c0c9290a0694ddfd10e437d687281828f6cf979d8c6b18e",
+        "versioned_training_sources": {
+          "19V567000": 77,
+          "20V064000": 80,
+          "20V218000": 82,
+          "22V859000": 87,
+          "22V712000": 89,
+          "22V413000": 91,
+          "23V158000": 94,
+          "23V430000": 95,
+          "24V954000": 96,
+          "24V154000": 97,
+          "24V308000": 98,
+          "26V123000": 101,
+          "26V011000": 102
+        },
+        "gate_source_ids": {
+          "19V576000": 78,
+          "19V720000": 79,
+          "21V215000": 83,
+          "21V00M000": 84,
+          "21V625000": 86,
+          "22V354000": 90,
+          "25V829000": 99,
+          "22V380000": 92,
+          "23V092000": 93
+        }
+      }
+    ],
+    "models": [
+      {
+        "name": "part3-evaluated-76-replay",
+        "status": "RETIRED",
+        "train_n": 76,
+        "metrics": {
+          "evaluation": "Part III historical artifact; no fresh holdout for full refit",
+          "reserved_ids": []
+        },
+        "sha256": "96f186afe05c34a769a34f2a657e6e9e4d19bbc92d2dbae8c044f010d825ad4b"
+      },
+      {
+        "name": "v4-ef9ae73d62a2b213",
+        "status": "ACTIVE",
+        "train_n": 89,
+        "metrics": {
+          "retrain": "candidate promoted",
+          "evaluation": "exploratory replay, previously inspected campaigns",
+          "new_training_ids": [
+            "19V567000",
+            "20V064000",
+            "20V218000",
+            "22V413000",
+            "22V712000",
+            "22V859000",
+            "23V158000",
+            "23V430000",
+            "24V154000",
+            "24V308000",
+            "24V954000",
+            "26V011000",
+            "26V123000"
+          ],
+          "gate_ids": [
+            "19V576000",
+            "19V720000",
+            "21V00M000",
+            "21V215000",
+            "21V625000",
+            "22V354000",
+            "22V380000",
+            "23V092000",
+            "25V829000"
+          ],
+          "reserved_ids": [
+            "19V576000",
+            "19V720000",
+            "21V00M000",
+            "21V215000",
+            "21V625000",
+            "22V354000",
+            "22V380000",
+            "23V092000",
+            "25V829000"
+          ],
+          "baseline_macro_f1": 0.6599999999999999,
+          "candidate_macro_f1": 0.6599999999999999,
+          "baseline_accuracy": 0.7777777777777778,
+          "candidate_accuracy": 0.7777777777777778,
+          "baseline_brake_recall": 1.0,
+          "candidate_brake_recall": 1.0,
+          "train_n": 89,
+          "gate_n": 9,
+          "original_snapshot_sha256": "89bbfbc27018f7808c0c9290a0694ddfd10e437d687281828f6cf979d8c6b18e",
+          "versioned_training_sources": {
+            "19V567000": 77,
+            "20V064000": 80,
+            "20V218000": 82,
+            "22V859000": 87,
+            "22V712000": 89,
+            "22V413000": 91,
+            "23V158000": 94,
+            "23V430000": 95,
+            "24V954000": 96,
+            "24V154000": 97,
+            "24V308000": 98,
+            "26V123000": 101,
+            "26V011000": 102
+          },
+          "gate_source_ids": {
+            "19V576000": 78,
+            "19V720000": 79,
+            "21V215000": 83,
+            "21V00M000": 84,
+            "21V625000": 86,
+            "22V354000": 90,
+            "25V829000": 99,
+            "22V380000": 92,
+            "23V092000": 93
+          }
+        },
+        "sha256": "ef9ae73d62a2b213abd2f25ba8aea26f8e0d6b463a5b552fe2d47c9d0abd0872"
+      }
+    ],
+    "post_request": 2,
+    "post_candidates": 19,
+    "post_route": "ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL",
+    "masked_evidence": {
+      "id": 33,
+      "campaign": "21V922000",
+      "predicted": "ELECTRONICS_ASSISTANCE",
+      "route_basis": "ML_TEXT_ONLY",
+      "withheld_true_category": "CHASSIS_BRAKES",
+      "source_label_masked": true,
+      "reviewed_category": "CHASSIS_BRAKES"
+    },
+    "service_request": 3,
+    "note_results": [
+      {
+        "service": 2,
+        "location": 3,
+        "score": 0.328606,
+        "document": 2
+      },
+      {
+        "service": 1,
+        "location": 2,
+        "score": 0.227801,
+        "document": 1
+      }
+    ],
+    "new_service_order": 128,
+    "new_document": 43,
+    "trade_inputs": {
+      "inventory": 21,
+      "customer": 58,
+      "trade_vehicle": 51
+    },
+    "trade_request": 4,
+    "sale_id": 64,
+    "trade_in_id": 10,
+    "incoming_inventory_id": 99,
+    "final_counts": {
+      "dealerships": 3,
+      "source_systems": 6,
+      "customers": 58,
+      "customer_source_records": 131,
+      "vehicles": 83,
+      "inventory_records": 99,
+      "vehicle_transfers": 18,
+      "sales": 64,
+      "trade_ins": 10,
+      "service_orders": 128,
+      "documents": 43,
+      "recall_campaigns": 6,
+      "vehicle_recall_matches": 31
+    },
+    "workflow_states": [
+      {
+        "id": 1,
+        "kind": "SAFETY",
+        "state": "DEFERRED",
+        "route": "ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL"
+      },
+      {
+        "id": 2,
+        "kind": "SAFETY",
+        "state": "DEFERRED",
+        "route": "ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL"
+      },
+      {
+        "id": 3,
+        "kind": "SERVICE",
+        "state": "COMPLETED",
+        "route": "EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / OCCUPANT_SAFETY / POWERTRAIN_FUEL"
+      },
+      {
+        "id": 4,
+        "kind": "TRADE_IN",
+        "state": "COMPLETED",
+        "route": "ELECTRONICS_ASSISTANCE / OCCUPANT_SAFETY / POWERTRAIN_FUEL"
+      }
+    ],
+    "ap2": {
+      "eligible": 4,
+      "rated": 2,
+      "quality": "3.5000000000000000",
+      "scored": 2,
+      "mean": "3.0000000000000000",
+      "fit": 0,
+      "influenced": 1,
+      "assessed": 1,
+      "supported": 1,
+      "reviewed": "1",
+      "changed": "1"
+    }
+  }
+}

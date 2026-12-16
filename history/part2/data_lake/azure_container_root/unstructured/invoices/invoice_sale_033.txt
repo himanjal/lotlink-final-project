@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 33 | Date: 2026-06-12
+Dealership: LotLink Jersey City (LOT-C)
+Customer ID: 28
+Vehicle: 2021 Subaru Outback | VIN ZZZ00000000000047 | Inventory ID 59
+
+Line items:
+  Vehicle price        USD 18,139.00
+  Net amount due       USD 18,139.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

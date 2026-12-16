@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 90 | Opened 2026-04-04 | Closed 2026-04-07
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2021 Hyundai Elantra | VIN ZZZ00000000000038 | Vehicle ID 38
+Odometer: 31,911 miles | Customer ID 20
+Concern: OIL_CHANGE | Total cost USD 56.00 | Status CLOSED
+Summary on file: Repeat oil change reported; review prior service notes
+Cross-location history: service order 53 on 2026-02-04 at LotLink Queens covered the same concern; this looks like a repeat concern.
+Inspection: Drained oil and inspected the filter.
+Observations: Levels low but no visible leak.
+Work performed / recommendation: Replaced oil and filter; reset the reminder.
+No real customer or vehicle data is present.

@@ -1,0 +1,7 @@
+source_system_id,source_name,source_kind,dealership_id,file_format,is_synthetic,source_url,data_owner,notes
+1,LOT_A_DMS,DEALER_DMS,1,CSV,True,,LotLink demo,Synthetic source records for Queens
+2,LOT_B_DMS,DEALER_DMS,2,CSV,True,,LotLink demo,Synthetic source records for Brooklyn
+3,LOT_C_DMS,DEALER_DMS,3,CSV,True,,LotLink demo,Synthetic source records for Jersey City
+4,LOT_GROUP_SERVICE,SERVICE_EXPORT,,CSV/TXT,True,,LotLink demo,Synthetic cross-location service records
+5,SYNTHETIC_RECALL_DEMO,SYNTHETIC_EXTERNAL,,CSV,True,,LotLink demo,Invented campaigns; NOT genuine safety recalls
+6,NHTSA_RECALLS_API,PUBLIC_REFERENCE,,JSON,False,https://www.nhtsa.gov/nhtsa-datasets-and-apis,NHTSA,Reference only; no official records included in starter pack

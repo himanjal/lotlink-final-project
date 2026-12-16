@@ -1,0 +1,466 @@
+app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8501 (Press CTRL+C to quit)
+app-1  | INFO:     127.0.0.1:32788 - "POST /new/safety HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /new/safety HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "GET /queue?category=ELECTRONICS_ASSISTANCE HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/1/review HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/1/disposition HTTP/1.1" 400 Bad Request
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/1/disposition HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/2/review HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/2/disposition HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /new/service HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/3/disposition HTTP/1.1" 400 Bad Request
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/3/review HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/3/disposition HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /new/trade HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/4/review HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/4/disposition HTTP/1.1" 303 See Other
+app-1  | INFO:     127.0.0.1:49194 - "POST /requests/4/disposition HTTP/1.1" 400 Bad Request
+app-1  | INFO:     127.0.0.1:49194 - "POST /new/service HTTP/1.1" 400 Bad Request
+app-1  | INFO:     127.0.0.1:33158 - "GET / HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /vehicles/8 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /customers/1 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /queue HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /pipeline HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /requests/3 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /requests/2 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /requests/4 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "GET /documents/43 HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33158 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+app-1  | INFO:     127.0.0.1:33158 - "POST /requests/2/feedback HTTP/1.1" 400 Bad Request
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/2/feedback HTTP/1.1" 303 See Other
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/2/feedback HTTP/1.1" 400 Bad Request
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/2/outcome HTTP/1.1" 303 See Other
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+app-1     | INFO:     127.0.0.1:33158 - "POST /requests/1/feedback HTTP/1.1" 303 See Other
+app-1     | INFO:     127.0.0.1:33158 - "GET /effectiveness HTTP/1.1" 200 OK
+app-1     | INFO:     127.0.0.1:33158 - "GET /requests/2 HTTP/1.1" 200 OK
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "PUBLISHED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "rows": 702,
+worker-1  |       "incoming_campaigns": 76,
+worker-1  |       "latest_campaigns": 76,
+worker-1  |       "active_model": "part3-evaluated-76-replay",
+worker-1  |       "new_predictions": 76,
+worker-1  |       "retrain": "deferred: fewer than two new eligible campaigns per class",
+worker-1  |       "eligible": 0
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "PUBLISHED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "rows": 221,
+worker-1  |       "incoming_campaigns": 26,
+worker-1  |       "latest_campaigns": 102,
+worker-1  |       "active_model": "v4-ef9ae73d62a2b213",
+worker-1  |       "new_predictions": 102,
+worker-1  |       "retrain": "candidate promoted",
+worker-1  |       "evaluation": "exploratory replay, previously inspected campaigns",
+worker-1  |       "new_training_ids": [
+worker-1  |         "19V567000",
+worker-1  |         "20V064000",
+worker-1  |         "20V218000",
+worker-1  |         "22V413000",
+worker-1  |         "22V712000",
+worker-1  |         "22V859000",
+worker-1  |         "23V158000",
+worker-1  |         "23V430000",
+worker-1  |         "24V154000",
+worker-1  |         "24V308000",
+worker-1  |         "24V954000",
+worker-1  |         "26V011000",
+worker-1  |         "26V123000"
+worker-1  |       ],
+worker-1  |       "gate_ids": [
+worker-1  |         "19V576000",
+worker-1  |         "19V720000",
+worker-1  |         "21V00M000",
+worker-1  |         "21V215000",
+worker-1  |         "21V625000",
+worker-1  |         "22V354000",
+worker-1  |         "22V380000",
+worker-1  |         "23V092000",
+worker-1  |         "25V829000"
+worker-1  |       ],
+worker-1  |       "reserved_ids": [
+worker-1  |         "19V576000",
+worker-1  |         "19V720000",
+worker-1  |         "21V00M000",
+worker-1  |         "21V215000",
+worker-1  |         "21V625000",
+worker-1  |         "22V354000",
+worker-1  |         "22V380000",
+worker-1  |         "23V092000",
+worker-1  |         "25V829000"
+worker-1  |       ],
+worker-1  |       "baseline_macro_f1": 0.6599999999999999,
+worker-1  |       "candidate_macro_f1": 0.6599999999999999,
+worker-1  |       "baseline_accuracy": 0.7777777777777778,
+worker-1  |       "candidate_accuracy": 0.7777777777777778,
+worker-1  |       "baseline_brake_recall": 1.0,
+worker-1  |       "candidate_brake_recall": 1.0,
+worker-1  |       "train_n": 89,
+worker-1  |       "gate_n": 9,
+worker-1  |       "original_snapshot_sha256": "89bbfbc27018f7808c0c9290a0694ddfd10e437d687281828f6cf979d8c6b18e",
+worker-1  |       "versioned_training_sources": {
+worker-1  |         "19V567000": 77,
+worker-1  |         "20V064000": 80,
+worker-1  |         "20V218000": 82,
+worker-1  |         "22V859000": 87,
+worker-1  |         "22V712000": 89,
+worker-1  |         "22V413000": 91,
+worker-1  |         "23V158000": 94,
+worker-1  |         "23V430000": 95,
+worker-1  |         "24V954000": 96,
+worker-1  |         "24V154000": 97,
+worker-1  |         "24V308000": 98,
+worker-1  |         "26V123000": 101,
+worker-1  |         "26V011000": 102
+worker-1  |       },
+worker-1  |       "gate_source_ids": {
+worker-1  |         "19V576000": 78,
+worker-1  |         "19V720000": 79,
+worker-1  |         "21V215000": 83,
+worker-1  |         "21V00M000": 84,
+worker-1  |         "21V625000": 86,
+worker-1  |         "22V354000": 90,
+worker-1  |         "25V829000": 99,
+worker-1  |         "22V380000": 92,
+worker-1  |         "23V092000": 93
+worker-1  |       }
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "FAILED",
+worker-1  |       "retryable": false,
+worker-1  |       "error": "Missing required columns or no records"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/01_initial_76.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 1,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/02_replay_26.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ],
+worker-1  |   [
+worker-1  |     "part4/replay/emily-demo-03/incoming/99_invalid.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "reason": "previously rejected immutable content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]

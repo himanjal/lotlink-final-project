@@ -1,0 +1,69 @@
+PASS Fresh workflow and external state
+PASS All original operational rows preserved
+PASS Independent worker publishes initial 76 campaigns
+PASS HTTP transaction /new/safety
+PASS Withheld campaign absent from initial request
+PASS Independent worker detects and publishes second arrival
+PASS Two source versions published
+PASS Actual retraining produced versioned candidate
+PASS Exactly one active model
+PASS Gate campaigns excluded from candidate fit
+PASS Both model artifacts integrity verified
+PASS All latest campaigns have active predictions
+PASS HTTP transaction /new/safety
+PASS New request uses newly published campaign
+PASS Source labels take precedence
+PASS Prior request evidence unchanged
+PASS Campaign-specific ML task is visible in suggested specialty queue
+PASS HTTP transaction /requests/1/review
+PASS Stale safety request prevented from completion
+PASS HTTP transaction /requests/1/disposition
+PASS HTTP transaction /requests/2/review
+PASS HTTP transaction /requests/2/disposition
+PASS Human correction persisted separately from prediction
+PASS HTTP transaction /new/service
+PASS Dynamic service order persisted
+PASS Earlier same-vehicle notes retrieved
+PASS Brooklyn prior note accessible
+PASS New note linked and verified against actual storage
+PASS Manager cannot bypass technician review
+PASS HTTP transaction /requests/3/review
+PASS HTTP transaction /requests/3/disposition
+PASS Service order closed with recorded workflow history
+PASS Human note relevance persisted
+PASS HTTP transaction /new/trade
+PASS HTTP transaction /requests/4/review
+PASS HTTP transaction /requests/4/disposition
+PASS Trade-in atomically persists sale, credit and acquisition
+PASS Duplicate completion rejected
+PASS Decreasing odometer rejected
+PASS Duplicate data replay skipped
+PASS Malformed source recorded as failed
+PASS Rejected input is not retried
+PASS Previous published information preserved
+PASS Only expected operational mutations
+PASS Rendered page /
+PASS Rendered page /vehicles/8
+PASS Rendered page /customers/1
+PASS Rendered page /queue
+PASS Rendered page /pipeline
+PASS Rendered page /requests/3
+PASS Rendered page /requests/2
+PASS Rendered page /requests/4
+PASS Rendered page /documents/43
+PASS AP2 excludes unscored decisions from average
+PASS AP2 blocks outcome before feedback
+PASS AP2 blocks invalid score
+PASS HTTP transaction /requests/2/feedback
+PASS AP2 blocks duplicate rating
+PASS AP2 requires follow-up evidence
+PASS HTTP transaction /requests/2/outcome
+PASS AP2 preserves first outcome
+PASS HTTP transaction /requests/1/feedback
+PASS AP2 scores one decision per request despite many campaigns
+PASS AP2 pending outcome excluded from support rate
+PASS AP2 isolates ML exposure and corrections
+PASS AP2 version filter isolates prior rating
+PASS AP2 date and empty groups
+PASS AP2 dashboard shows mean and outcome basis
+68/68 recorded acceptance checks

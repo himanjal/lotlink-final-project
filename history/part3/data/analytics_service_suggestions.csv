@@ -1,0 +1,7 @@
+query_service_order_id,prior_service_order_id,similarity_score,model_version,created_on,review_status
+2,1,0.31652,lotlink-note-tfidf-v1,2026-12-01,PENDING
+66,64,0.08429,lotlink-note-tfidf-v1,2026-12-01,PENDING
+89,85,1.0,lotlink-note-tfidf-v1,2026-12-01,PENDING
+110,4,0.38975,lotlink-note-tfidf-v1,2026-12-01,PENDING
+87,66,0.01981,lotlink-note-tfidf-v1,2026-12-01,PENDING
+87,64,0.00958,lotlink-note-tfidf-v1,2026-12-01,PENDING

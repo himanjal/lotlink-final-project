@@ -1,0 +1,13 @@
+LotLink FICTIONAL invoice
+Sale ID: 4 | Date: 2025-07-06
+Dealership: LotLink Jersey City (LOT-C)
+Customer ID: 13
+Vehicle: 2022 Subaru Outback | VIN ZZZ00000000000004 | Inventory ID 38
+
+Line items:
+  Vehicle price        USD 22,861.00
+  Trade-in credit      -USD 7,800.00 (trade-in vehicle ID 38)
+  Net amount due       USD 15,061.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

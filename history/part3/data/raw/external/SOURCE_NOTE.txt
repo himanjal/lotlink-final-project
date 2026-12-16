@@ -1,0 +1,15 @@
+REAL PUBLIC DATA - NHTSA vehicle recalls (not synthetic)
+
+Source:        U.S. National Highway Traffic Safety Administration (NHTSA), "NHTSA Datasets and APIs" page
+               https://www.nhtsa.gov/nhtsa-datasets-and-apis  ->  Recalls flat files at https://static.nhtsa.gov/odi/ffdd/rcl/
+Original file: FLAT_RCL_POST_2010.zip -> FLAT_RCL_POST_2010.txt (248,334 records; page listed it as updated 11/18/2026 03:04 AM ET)
+Retrieved:     2026-11-18 (downloaded by the project team)
+Processing:    scripts/filter_nhtsa_flatfile.py kept only records whose make/model/model year appear in raw/synthetic/vehicles.csv.
+               923 records (102 distinct campaigns; one row per recalled component) were kept; no values were changed.
+               The header row was added from the data dictionary (RCL.txt); the original file has no header.
+Files here:    nhtsa_recalls_sample.csv          filtered real records (this sample)
+               RCL.txt                           NHTSA data dictionary for the flat file
+               Import_Instructions_Recalls.pdf   NHTSA import instructions
+Important:     Matching is by make/model/model year only. The project's VINs are synthetic (ZZZ...), so NO real recall is linked to
+               any project vehicle. A make/model/year match is POTENTIAL, never a verified VIN-level recall.
+               This data is kept separate from the synthetic recall_campaigns table (DEMO-RCL-... campaigns).

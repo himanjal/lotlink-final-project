@@ -1,0 +1,42 @@
+=== LOTLINK DATABASE VERIFICATION ===
+                                                             postgres_version                                                             
+------------------------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+(1 row)
+
+ operational_tables 
+--------------------
+                 13
+(1 row)
+
+ operational_attributes 
+------------------------
+                    112
+(1 row)
+
+ foreign_key_roles 
+-------------------
+                25
+(1 row)
+
+     category      | records 
+-------------------+---------
+ operational_total |     675
+(1 row)
+
+         category         | records 
+--------------------------+---------
+ model_predictions        |      26
+ service_note_suggestions |       6
+(2 rows)
+
+psql:sql/06_database_verify.sql:50: NOTICE:  PASS: 13 operational tables, 112 columns, 25 FKs, 675 rows, 26 SVM predictions and 6 note suggestion(s)
+DO
+psql:sql/06_database_verify.sql:81: NOTICE:  PASS: unique VIN constraint
+psql:sql/06_database_verify.sql:81: NOTICE:  PASS: asking-price CHECK constraint
+psql:sql/06_database_verify.sql:81: NOTICE:  PASS: one-open-stay partial unique index
+psql:sql/06_database_verify.sql:81: NOTICE:  PASS: document-exactly-one-parent CHECK
+DO
+=== ALL DATABASE VERIFICATION CHECKS PASSED ===
+psql:sql/06_database_verify.sql:102: NOTICE:  PASS: six dated, same-vehicle document suggestions; 4 cross-location candidate links
+DO

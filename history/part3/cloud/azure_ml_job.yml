@@ -1,0 +1,28 @@
+# Azure ML CLI v2 command job TEMPLATE. Requires Azure access, workspace,
+# registered compute target 'cpu-cluster', and the az ml extension.
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: lotlink-part3-text-intelligence
+display_name: lotlink-upgraded-defect-classification-and-service-retrieval
+code: ..
+command: >-
+  python code/train_evaluate.py --root .
+  && python code/benchmark_classifiers_extended.py --root .
+  && python code/render_classifier_upgrade_figures.py --root .
+  && python code/build_physical_sql.py
+  && python code/audit_project.py
+  && mkdir -p ${{outputs.analytics_results}}/metrics ${{outputs.analytics_results}}/models ${{outputs.analytics_results}}/figures
+  && cp -r outputs/* ${{outputs.analytics_results}}/metrics/
+  && cp -r models/* ${{outputs.analytics_results}}/models/
+  && cp -r figures/* ${{outputs.analytics_results}}/figures/
+outputs:
+  analytics_results:
+    type: uri_folder
+    mode: rw_mount
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
+  conda_file: conda.yml
+compute: azureml:cpu-cluster
+description: >-
+  Part III analytics extension. Runs updated SVM benchmark and synthetic service retrieval. No real NHTSA VIN is joined to synthetic
+  LotLink vehicles. Runs only when an authorized Azure workspace executes it.

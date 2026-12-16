@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 88 | Opened 2026-03-15 | Closed 2026-03-16
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2022 Ford Escape | VIN ZZZ00000000000011 | Vehicle ID 11
+Odometer: 26,896 miles | Customer ID 10
+Concern: ENGINE | Total cost USD 1,258.00 | Status CLOSED
+Summary on file: Repeat engine reported; review prior service notes
+Cross-location history: service order 49 on 2025-12-16 at LotLink Brooklyn covered the same concern; this looks like a repeat concern.
+Inspection: Inspected ignition, vacuum lines and fluids.
+Observations: Rough idle and a misfire code on one cylinder.
+Work performed / recommendation: Resealed the leak and retested; recheck soon.
+No real customer or vehicle data is present.

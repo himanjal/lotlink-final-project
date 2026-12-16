@@ -1,0 +1,132 @@
+customer_source_record_id,customer_id,source_system_id,source_customer_key,raw_first_name,raw_last_name,raw_email,match_status,captured_at
+1,1,2,B-C0001,Jordan,Miller,jordan.miller@example.test,MATCHED,2026-11-15T11:15:00
+2,2,3,C-C0002,Avery,Chen,avery.chen@example.test,MATCHED,2026-11-15T12:15:00
+3,3,1,A-C0003,Sam,Lopez,sam.lopez@example.test,MATCHED,2026-11-15T13:15:00
+4,4,2,B-C0004,Alex,Patel,,MATCHED,2026-11-15T14:15:00
+5,5,3,C-C0005,Taylor,Rivera,taylor.rivera@example.test,MATCHED,2026-11-15T15:15:00
+6,6,1,A-C0006,Morgan,Thompson,morgan.thompson@example.test,MATCHED,2026-11-15T16:15:00
+7,7,2,B-C0007,Riley,Brooks,riley.brooks@example.test,MATCHED,2026-11-15T17:15:00
+8,8,3,C-C0008,Cameron,Lee,,MATCHED,2026-11-15T10:15:00
+9,9,1,A-C0009,Casey,Foster,casey.foster@example.test,MATCHED,2026-11-15T11:15:00
+10,10,2,B-C0010,Drew,Nguyen,drew.nguyen@example.test,MATCHED,2026-11-15T12:15:00
+11,11,3,C-C0011,Parker,Allen,parker.allen@example.test,MATCHED,2026-11-15T13:15:00
+12,12,1,A-C0012,Jamie,Bennett,,MATCHED,2026-11-15T14:15:00
+13,13,2,B-C0013,Reese,Kim,reese.kim@example.test,MATCHED,2026-11-15T15:15:00
+14,14,3,C-C0014,Kai,Adams,kai.adams@example.test,MATCHED,2026-11-15T16:15:00
+15,15,1,A-C0015,Lena,Singh,lena.singh@example.test,MATCHED,2026-11-15T17:15:00
+16,16,2,B-C0016,Robin,Reed,,MATCHED,2026-11-15T10:15:00
+17,17,3,C-C0017,Nico,Cruz,nico.cruz@example.test,MATCHED,2026-11-15T11:15:00
+18,18,1,A-C0018,Quinn,Carter,quinn.carter@example.test,MATCHED,2026-11-15T12:15:00
+19,19,2,B-C0019,Skyler,Collins,skyler.collins@example.test,MATCHED,2026-11-15T13:15:00
+20,20,3,C-C0020,Ari,Huang,,MATCHED,2026-11-15T14:15:00
+21,21,1,A-C0021,Devon,Green,devon.green@example.test,MATCHED,2026-11-15T15:15:00
+22,22,2,B-C0022,Maya,Diaz,maya.diaz@example.test,MATCHED,2026-11-15T16:15:00
+23,23,3,C-C0023,Noah,Murphy,noah.murphy@example.test,MATCHED,2026-11-15T17:15:00
+24,24,1,A-C0024,Sasha,Price,,MATCHED,2026-11-15T10:15:00
+25,1,2,B-C0025,jordan,Miller,jordan.miller@example.test,MATCHED,2026-11-15T11:15:00
+26,2,3,C-C0026,Avery,Chen,avery.chen@example.test,MATCHED,2026-11-15T12:15:00
+27,3,1,A-C0027,sam,Lopez,sam.lopez@example.test,MATCHED,2026-11-15T13:15:00
+28,4,2,B-C0028,Alex,Patel,,MATCHED,2026-11-15T14:15:00
+29,5,3,C-C0029,taylor,Rivera,taylor.rivera@example.test,MATCHED,2026-11-15T15:15:00
+30,6,1,A-C0030,Morgan,Thompson,morgan.thompson@example.test,MATCHED,2026-11-15T16:15:00
+31,,2,B-C0031,Jordyn,Miller,jordyn.miller@example.test,PENDING_REVIEW,2026-11-15T17:15:00
+32,,3,C-C0032,Alec,Lopez,,PENDING_REVIEW,2026-11-15T10:15:00
+33,,1,A-C0033,Kris,Lewis,kris.lewis@example.test,PENDING_REVIEW,2026-11-15T11:15:00
+34,,2,B-C0034,Rene,Park,rene.park@example.test,PENDING_REVIEW,2026-11-15T12:15:00
+35,,3,C-C0035,Sam,Young,sam.young@example.test,PENDING_REVIEW,2026-11-15T13:15:00
+36,1,1,A-C0036,J.,Miller,,MATCHED,2026-11-15T14:15:00
+37,1,3,C-C0037,Jordan,MILLER,Jmiller@example.test,MATCHED,2026-11-15T15:15:00
+38,2,1,A-C0038,avery,Chen,avery.chen@example.test,MATCHED,2026-11-15T16:15:00
+39,3,3,C-C0039,Sammy,Lopez,sam.lopez@example.test,MATCHED,2026-11-15T17:15:00
+40,4,1,A-C0040,Alex,PATEL,alex.patel@example.test,MATCHED,2026-11-15T10:15:00
+41,4,3,C-C0041,A.,Patel,,MATCHED,2026-11-15T11:15:00
+42,5,1,A-C0042,Taylor,Rivera ,taylor.rivera@example.test,MATCHED,2026-11-15T12:15:00
+43,6,3,C-C0043,Morgan,Thompson,mthompson@example.test,MATCHED,2026-11-15T13:15:00
+44,7,1,A-C0044,Riley,Brooks,,MATCHED,2026-11-15T14:15:00
+45,7,3,C-C0045,riley,Brooks,riley.brooks@example.test,MATCHED,2026-11-15T15:15:00
+46,9,2,B-C0046,KC,Foster,casey.foster@example.test,MATCHED,2026-11-15T16:15:00
+47,10,3,C-C0047,Drew,NGUYEN,drew.nguyen@example.test,MATCHED,2026-11-15T17:15:00
+48,,1,A-C0048,P.,Allen,,PENDING_REVIEW,2026-11-15T10:15:00
+49,11,2,B-C0049,Parker,Allen ,parker.allen@example.test,MATCHED,2026-11-15T11:15:00
+50,12,2,B-C0050,Jamie,Bennett,jbennett@example.test,MATCHED,2026-11-15T12:15:00
+51,12,3,C-C0051,Jamie,Bennett,,MATCHED,2026-11-15T13:15:00
+52,13,1,A-C0052,reese,Kim,reese.kim@example.test,MATCHED,2026-11-15T14:15:00
+53,13,3,C-C0053,Reece,Kim,reese.kim@example.test,MATCHED,2026-11-15T15:15:00
+54,14,1,A-C0054,Kai,ADAMS,kai.adams@example.test,MATCHED,2026-11-15T16:15:00
+55,,2,B-C0055,K.,Adams,,PENDING_REVIEW,2026-11-15T17:15:00
+56,15,2,B-C0056,Lena,Singh ,lena.singh@example.test,MATCHED,2026-11-15T10:15:00
+57,16,1,A-C0057,Robin,Reed,rreed@example.test,MATCHED,2026-11-15T11:15:00
+58,17,1,A-C0058,Nico,Cruz,,MATCHED,2026-11-15T12:15:00
+59,17,2,B-C0059,nico,Cruz,nico.cruz@example.test,MATCHED,2026-11-15T13:15:00
+60,18,3,C-C0060,Quin,Carter,quinn.carter@example.test,MATCHED,2026-11-15T14:15:00
+61,19,1,A-C0061,Skyler,COLLINS,skyler.collins@example.test,MATCHED,2026-11-15T15:15:00
+62,,3,C-C0062,S.,Collins,,PENDING_REVIEW,2026-11-15T16:15:00
+63,20,1,A-C0063,Ari,Huang ,ari.huang@example.test,MATCHED,2026-11-15T17:15:00
+64,21,2,B-C0064,Devon,Green,dgreen@example.test,MATCHED,2026-11-15T10:15:00
+65,21,3,C-C0065,Devon,Green,,MATCHED,2026-11-15T11:15:00
+66,22,3,C-C0066,maya,Diaz,maya.diaz@example.test,MATCHED,2026-11-15T12:15:00
+67,19,3,C-C0067,skyler,Collins,skyler.collins@example.test,MATCHED,2026-11-15T13:15:00
+68,14,2,B-C0068,Kai,Adams,,MATCHED,2026-11-15T14:15:00
+69,10,1,A-C0069,drew,Nguyen,drew.nguyen@example.test,MATCHED,2026-11-15T15:15:00
+70,25,2,B-C0070,Em,Walsh,emerson.walsh@example.test,MATCHED,2026-11-15T16:15:00
+71,25,3,C-C0071,Emerson,WALSH,emerson.walsh@example.test,MATCHED,2026-11-15T17:15:00
+72,26,1,A-C0072,H.,Ortiz,,MATCHED,2026-11-15T10:15:00
+73,26,2,B-C0073,Harper,Ortiz ,harper.ortiz@example.test,MATCHED,2026-11-15T11:15:00
+74,27,1,A-C0074,Rowan,Fischer,rfischer@example.test,MATCHED,2026-11-15T12:15:00
+75,27,2,B-C0075,Rowan,Fischer,,MATCHED,2026-11-15T13:15:00
+76,28,1,A-C0076,blake,Santos,blake.santos@example.test,MATCHED,2026-11-15T14:15:00
+77,28,3,C-C0077,Blakey,Santos,blake.santos@example.test,MATCHED,2026-11-15T15:15:00
+78,29,2,B-C0078,Finley,MOORE,finley.moore@example.test,MATCHED,2026-11-15T16:15:00
+79,29,3,C-C0079,F.,Moore,,MATCHED,2026-11-15T17:15:00
+80,30,1,A-C0080,Sage,Wallace ,sage.wallace@example.test,MATCHED,2026-11-15T10:15:00
+81,31,1,A-C0081,Dakota,Ross,dross@example.test,MATCHED,2026-11-15T11:15:00
+82,32,1,A-C0082,Peyton,Hayes,,MATCHED,2026-11-15T12:15:00
+83,33,2,B-C0083,logan,Barnes,logan.barnes@example.test,MATCHED,2026-11-15T13:15:00
+84,34,3,C-C0084,Hay,Powell,hayden.powell@example.test,MATCHED,2026-11-15T14:15:00
+85,35,3,C-C0085,Elliot,MURRAY,elliot.murray@example.test,MATCHED,2026-11-15T15:15:00
+86,36,1,A-C0086,C.,Webb,,MATCHED,2026-11-15T16:15:00
+87,,2,B-C0087,Emerson,Wells,emerson.wells@example.test,PENDING_REVIEW,2026-11-15T17:15:00
+88,,3,C-C0088,H.,Ortiz,,PENDING_REVIEW,2026-11-15T10:15:00
+89,,1,A-C0089,Rowan,Fisher,rowan.fisher@example.test,PENDING_REVIEW,2026-11-15T11:15:00
+90,22,1,A-C0090,M.,Diaz,,MATCHED,2026-11-15T12:15:00
+91,27,3,C-C0091,Rowan,Fischer ,rowan.fischer@example.test,MATCHED,2026-11-15T13:15:00
+92,37,2,B-C0092,Tatum,Bishop,tbishop@example.test,MATCHED,2026-11-15T14:15:00
+93,37,3,C-C0093,Tatum,Bishop,,MATCHED,2026-11-15T15:15:00
+94,38,1,A-C0094,marlowe,Castillo,marlowe.castillo@example.test,MATCHED,2026-11-15T16:15:00
+95,38,2,B-C0095,Mar,Castillo,marlowe.castillo@example.test,MATCHED,2026-11-15T17:15:00
+96,39,1,A-C0096,Ellis,DALTON,ellis.dalton@example.test,MATCHED,2026-11-15T10:15:00
+97,39,2,B-C0097,E.,Dalton,,MATCHED,2026-11-15T11:15:00
+98,39,3,C-C0098,Ellis,Dalton ,ellis.dalton@example.test,MATCHED,2026-11-15T12:15:00
+99,40,1,A-C0099,Remy,Ellison,rellison@example.test,MATCHED,2026-11-15T13:15:00
+100,41,1,A-C0100,Kendall,Fleming,,MATCHED,2026-11-15T14:15:00
+101,41,2,B-C0101,kendall,Fleming,kendall.fleming@example.test,MATCHED,2026-11-15T15:15:00
+102,42,1,A-C0102,Fra,Griffin,frankie.griffin@example.test,MATCHED,2026-11-15T16:15:00
+103,42,2,B-C0103,Frankie,GRIFFIN,frankie.griffin@example.test,MATCHED,2026-11-15T17:15:00
+104,42,3,C-C0104,F.,Griffin,,MATCHED,2026-11-15T10:15:00
+105,43,2,B-C0105,Oakley,Hammond ,oakley.hammond@example.test,MATCHED,2026-11-15T11:15:00
+106,43,3,C-C0106,Oakley,Hammond,ohammond@example.test,MATCHED,2026-11-15T12:15:00
+107,44,1,A-C0107,Lane,Ibarra,,MATCHED,2026-11-15T13:15:00
+108,44,2,B-C0108,lane,Ibarra,lane.ibarra@example.test,MATCHED,2026-11-15T14:15:00
+109,44,3,C-C0109,Lan,Ibarra,lane.ibarra@example.test,MATCHED,2026-11-15T15:15:00
+110,45,1,A-C0110,Shiloh,JENNINGS,shiloh.jennings@example.test,MATCHED,2026-11-15T16:15:00
+111,45,3,C-C0111,S.,Jennings,,MATCHED,2026-11-15T17:15:00
+112,46,2,B-C0112,Arden,Keller ,arden.keller@example.test,MATCHED,2026-11-15T10:15:00
+113,46,3,C-C0113,Arden,Keller,akeller@example.test,MATCHED,2026-11-15T11:15:00
+114,47,1,A-C0114,Briar,Lowe,,MATCHED,2026-11-15T12:15:00
+115,47,3,C-C0115,briar,Lowe,briar.lowe@example.test,MATCHED,2026-11-15T13:15:00
+116,48,2,B-C0116,Cle,Mendez,cleo.mendez@example.test,MATCHED,2026-11-15T14:15:00
+117,49,1,A-C0117,Emery,NORRIS,emery.norris@example.test,MATCHED,2026-11-15T15:15:00
+118,49,3,C-C0118,E.,Norris,,MATCHED,2026-11-15T16:15:00
+119,50,2,B-C0119,Gray,Ochoa ,gray.ochoa@example.test,MATCHED,2026-11-15T17:15:00
+120,50,3,C-C0120,Gray,Ochoa,gochoa@example.test,MATCHED,2026-11-15T10:15:00
+121,51,3,C-C0121,Indigo,Pruitt,,MATCHED,2026-11-15T11:15:00
+122,52,1,A-C0122,jules,Quincy,jules.quincy@example.test,MATCHED,2026-11-15T12:15:00
+123,53,3,C-C0123,kit,Rhodes,kit.rhodes@example.test,MATCHED,2026-11-15T13:15:00
+124,54,1,A-C0124,Lux,SALAZAR,lux.salazar@example.test,MATCHED,2026-11-15T14:15:00
+125,55,1,A-C0125,M.,Tran,,MATCHED,2026-11-15T15:15:00
+126,56,2,B-C0126,Nova,Underwood ,nova.underwood@example.test,MATCHED,2026-11-15T16:15:00
+127,57,2,B-C0127,Orion,Vargas,ovargas@example.test,MATCHED,2026-11-15T17:15:00
+128,58,2,B-C0128,Phoenix,Whitaker,,MATCHED,2026-11-15T10:15:00
+129,,2,B-C0129,Tatum,Reyes,tatum.reyes@example.test,PENDING_REVIEW,2026-11-15T11:15:00
+130,,3,C-C0130,L.,Ibarra,,PENDING_REVIEW,2026-11-15T12:15:00
+131,,1,A-C0131,Tess,Pruitt,,PENDING_REVIEW,2026-11-15T13:15:00

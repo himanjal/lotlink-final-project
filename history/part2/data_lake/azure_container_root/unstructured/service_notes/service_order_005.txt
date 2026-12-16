@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 5 | Opened 2025-09-25 | Closed 2025-09-28
+Dealership: LotLink Queens (LOT-A)
+Vehicle: 2019 Subaru Outback | VIN ZZZ00000000000036 | Vehicle ID 36
+Odometer: 37,975 miles | Customer ID 2
+Concern: ELECTRICAL | Total cost USD 200.00 | Status CLOSED
+Summary on file: Inspect electrical concerns; routine diagnostic
+Inspection: Inspected harness routing and switches.
+Observations: Corroded connector causing a flickering circuit.
+Work performed / recommendation: Re-terminated the wiring; recommend recheck if symptoms return.
+No real customer or vehicle data is present.

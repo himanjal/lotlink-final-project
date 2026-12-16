@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_10_bpmn_service" targetNamespace="https://lotlink.example/bpmn">
+  <bpmn:process id="Process_10_bpmn_service" name="UC1 | Process a service request" isExecutable="false">
+    <bpmn:laneSet id="Lanes_10_bpmn_service">
+      <bpmn:lane id="Lane_0" name="Service advisor">
+        <bpmn:flowNodeRef>s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>a</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="LotLink application">
+        <bpmn:flowNodeRef>b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Technician">
+        <bpmn:flowNodeRef>d</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="Manager">
+        <bpmn:flowNodeRef>e</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>de</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s" name="Start">
+      <bpmn:outgoing>f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="a" name="Enter service request">
+      <bpmn:incoming>f0</bpmn:incoming>
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="b" name="Create order and store note">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="c" name="Retrieve earlier notes and candidates">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="d" name="Review and record findings">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="e" name="Record disposition">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g" name="Complete?">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="f" name="Close service order">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="de" name="Record deferral">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end1" name="Completed">
+      <bpmn:incoming>f8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end2" name="Deferred">
+      <bpmn:incoming>f9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f0" sourceRef="s" targetRef="a" />
+    <bpmn:sequenceFlow id="f1" sourceRef="a" targetRef="b" />
+    <bpmn:sequenceFlow id="f2" sourceRef="b" targetRef="c" />
+    <bpmn:sequenceFlow id="f3" sourceRef="c" targetRef="d" />
+    <bpmn:sequenceFlow id="f4" sourceRef="d" targetRef="e" />
+    <bpmn:sequenceFlow id="f5" sourceRef="e" targetRef="g" />
+    <bpmn:sequenceFlow id="f6" sourceRef="g" targetRef="f" name="yes" />
+    <bpmn:sequenceFlow id="f7" sourceRef="g" targetRef="de" name="no" />
+    <bpmn:sequenceFlow id="f8" sourceRef="f" targetRef="end1" />
+    <bpmn:sequenceFlow id="f9" sourceRef="de" targetRef="end2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_10_bpmn_service">
+    <bpmndi:BPMNPlane id="Plane_10_bpmn_service" bpmnElement="Process_10_bpmn_service">
+      <bpmndi:BPMNShape id="LaneShape_0" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="10" y="58" width="1480" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LaneShape_1" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="10" y="184" width="1480" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LaneShape_2" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="10" y="310" width="1480" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="LaneShape_3" bpmnElement="Lane_3" isHorizontal="true">
+        <dc:Bounds x="10" y="436" width="1480" height="126" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_f0" bpmnElement="f0">
+        <di:waypoint x="211.0" y="121.0" />
+        <di:waypoint x="233.0" y="121.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f1" bpmnElement="f1">
+        <di:waypoint x="367.0" y="121.0" />
+        <di:waypoint x="390.0" y="121.0" />
+        <di:waypoint x="390.0" y="247.0" />
+        <di:waypoint x="413.0" y="247.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f2" bpmnElement="f2">
+        <di:waypoint x="547.0" y="247.0" />
+        <di:waypoint x="598.0" y="247.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f3" bpmnElement="f3">
+        <di:waypoint x="732.0" y="247.0" />
+        <di:waypoint x="757.5" y="247.0" />
+        <di:waypoint x="757.5" y="373.0" />
+        <di:waypoint x="783.0" y="373.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f4" bpmnElement="f4">
+        <di:waypoint x="917.0" y="373.0" />
+        <di:waypoint x="942.5" y="373.0" />
+        <di:waypoint x="942.5" y="499.0" />
+        <di:waypoint x="968.0" y="499.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f5" bpmnElement="f5">
+        <di:waypoint x="1102.0" y="499.0" />
+        <di:waypoint x="1154.0" y="499.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f6" bpmnElement="f6">
+        <di:waypoint x="1196.0" y="499.0" />
+        <di:waypoint x="1219.5" y="499.0" />
+        <di:waypoint x="1219.5" y="247.0" />
+        <di:waypoint x="1243.0" y="247.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f7" bpmnElement="f7">
+        <di:waypoint x="1196.0" y="499.0" />
+        <di:waypoint x="1243.0" y="499.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f8" bpmnElement="f8">
+        <di:waypoint x="1377.0" y="247.0" />
+        <di:waypoint x="1434.0" y="247.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_f9" bpmnElement="f9">
+        <di:waypoint x="1377.0" y="499.0" />
+        <di:waypoint x="1434.0" y="499.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_s" bpmnElement="s">
+        <dc:Bounds x="169.0" y="100.0" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_a" bpmnElement="a">
+        <dc:Bounds x="233.0" y="83.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_b" bpmnElement="b">
+        <dc:Bounds x="413.0" y="209.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_c" bpmnElement="c">
+        <dc:Bounds x="598.0" y="209.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_d" bpmnElement="d">
+        <dc:Bounds x="783.0" y="335.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_e" bpmnElement="e">
+        <dc:Bounds x="968.0" y="461.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_g" bpmnElement="g">
+        <dc:Bounds x="1154.0" y="478.0" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_f" bpmnElement="f">
+        <dc:Bounds x="1243.0" y="209.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_de" bpmnElement="de">
+        <dc:Bounds x="1243.0" y="461.0" width="134" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end1" bpmnElement="end1">
+        <dc:Bounds x="1434.0" y="226.0" width="42" height="42" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end2" bpmnElement="end2">
+        <dc:Bounds x="1434.0" y="478.0" width="42" height="42" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

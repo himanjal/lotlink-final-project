@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 47 | Date: 2026-03-27
+Dealership: LotLink Queens (LOT-A)
+Customer ID: 42
+Vehicle: 2023 Ford Escape | VIN ZZZ00000000000057 | Inventory ID 72
+
+Line items:
+  Vehicle price        USD 15,940.00
+  Net amount due       USD 15,940.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

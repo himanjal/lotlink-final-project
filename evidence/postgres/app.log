@@ -1,0 +1,112 @@
+INFO:     Started server process [41]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8501 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57562 - "POST /new/safety HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /new/safety HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "GET /queue?category=ELECTRONICS_ASSISTANCE HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "POST /requests/1/review HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/1/disposition HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/1/disposition HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/2/review HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/2/disposition HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /new/service HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/3/disposition HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/3/review HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/3/disposition HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /new/trade HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/4/review HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/4/disposition HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/4/disposition HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /new/service HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /customers/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /requests/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /requests/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /requests/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /documents/43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/2/feedback HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/2/feedback HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/2/feedback HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/2/outcome HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "POST /requests/2/outcome HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:57562 - "POST /requests/1/feedback HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:57562 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57562 - "GET /requests/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60764 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /static/crossover.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60764 - "GET /static/dealer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60780 - "GET /static/dealer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /requests/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /requests/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /requests/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /documents/43 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60776 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49660 - "GET /static/dealer.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:60776 - "GET /static/dealer.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49664 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /static/crossover.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49668 - "GET /static/dealer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49664 - "GET /static/dealer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /customers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /customers/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /new/safety HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /new/trade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /new/service HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /requests/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /vehicles?q=%238 HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:49666 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /new/safety?vehicle_id=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /new/trade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /customers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49666 - "GET /queue?state=DEFERRED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49678 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49678 - "GET /static/dealer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49694 - "GET /static/dealer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /static/crossover.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /queue HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /vehicles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /customers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /customers/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /new/safety HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /new/trade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /new/service HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /pipeline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /requests/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /vehicles?q=%238 HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:49688 - "GET /vehicles/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /new/safety?vehicle_id=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /new/trade HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /customers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "GET /queue?state=DEFERRED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49700 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49700 - "GET /static/dealer.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /static/dealer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /effectiveness?dealer=&kind=&model=&source=Includes+ML&start=&end= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /requests/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "POST /requests/3/feedback HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:49708 - "GET /requests/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "POST /requests/3/outcome HTTP/1.1" 303 See Other
+INFO:     127.0.0.1:49708 - "GET /requests/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /effectiveness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /effectiveness HTTP/1.1" 200 OK

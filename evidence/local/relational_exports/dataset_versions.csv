@@ -1,0 +1,3 @@
+id,sha256,path,source_kind,received_at,row_count
+1,15032a0ef4a550129c2652ba0c72b128f46e9ad4dcd389bbf744b3ce6779e5b3,part4/replay/local-final/incoming/01_initial_76.csv,REPLAY_REAL_SNAPSHOT,2026-12-14 22:35:52.859056,702
+2,fdfa28fc2166974e7097b50fe248cd44d6997cac5bc29a492b13ebf908ff237a,part4/replay/local-final/incoming/02_replay_26.csv,REPLAY_REAL_SNAPSHOT,2026-12-14 22:35:55.078728,221

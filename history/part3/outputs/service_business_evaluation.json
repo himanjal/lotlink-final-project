@@ -1,0 +1,33 @@
+{
+  "dataset": "19 synthetic text notes, 1 supplemental PDF excluded",
+  "business_question": "Can an advisor retrieve earlier notes for the same VIN across locations and inspect potential recurrence?",
+  "all_corpus_proxy": {
+    "eligible_queries": 17,
+    "tfidf_top1_same_concern_count": 17,
+    "tfidf_top1_same_concern_rate": 1.0,
+    "tfidf_mean_precision_at_3": 0.7058823529411765,
+    "lexical_jaccard_top1_same_concern_count": 17,
+    "lexical_jaccard_top1_same_concern_rate": 1.0,
+    "lexical_jaccard_mean_precision_at_3": 0.7254901960784315,
+    "random_peer_same_concern_expectation": 0.16339869281045755,
+    "label_warning": "Concern code is a weak structured proxy, not technician-reviewed relevance. Corpus includes notes from other vehicles and later dates; it is NOT a real historic VIN-retrieval test."
+  },
+  "strict_same_vehicle_history": {
+    "queries_with_earlier_notes": 5,
+    "candidate_note_pairs": 6,
+    "top_history_note_same_concern_proxy_count": 4,
+    "top_history_note_same_concern_proxy_rate": 0.8,
+    "same_concern_top_results_across_dealerships": 3,
+    "note_count_for_vehicle_8_query": 1,
+    "vehicle_8_expected_brooklyn_prior_id": "1",
+    "warning": "Five illustrative history-bearing queries; four have same-code prior. With just one prior note for four queries, retrieval does NOT establish improvement over SQL history lookup."
+  },
+  "recall_classifier_independence": "This technician-note experiment is distinct from the 5-class NHTSA SVM classifier; classifier accuracy does not measure maintenance retrieval accuracy.",
+  "caveats": [
+    "Synthetic formulaic notes, no independent human relevance labels",
+    "The Jaccard baseline ties TF-IDF on top-1 proxy; no demonstrated ML lift over simple lexical matching",
+    "Similar concern codes do not establish identical underlying mechanical fault",
+    "No service-time, customer-safety, warranty-cost or adoption impact measured",
+    "Model suggestions must be reviewed by an authorized service advisor."
+  ]
+}

@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 87 | Opened 2026-02-23 | Closed 2026-02-26
+Dealership: LotLink Queens (LOT-A)
+Vehicle: 2021 Ford Escape | VIN ZZZ00000000000003 | Vehicle ID 3
+Odometer: 32,840 miles | Customer ID 10
+Concern: ENGINE | Total cost USD 1,418.00 | Status CLOSED
+Summary on file: Inspect engine concerns; routine diagnostic
+Inspection: Scanned codes and checked compression and belts.
+Observations: Hesitation under load.
+Work performed / recommendation: Replaced ignition parts and cleared codes; monitor.
+No real customer or vehicle data is present.

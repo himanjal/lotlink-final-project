@@ -1,0 +1,26 @@
+digraph Service {
+ graph [rankdir=TB,bgcolor="white",nodesep=.3,ranksep=.28,pad=.15,fontname="Helvetica"];
+ node [shape=box,style="rounded,filled",fillcolor="#F6F9FC",color="#617F99",fontname="Helvetica",fontsize=10.5,margin="0.12,0.07"];
+ edge [color="#617F99",arrowsize=.7,fontname="Helvetica",fontsize=10];
+ S [shape=circle,label="",width=.22,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ E [shape=doublecircle,label="",width=.16,style=filled,fillcolor="#1F1F1F",color="#1F1F1F"];
+ A [label=<<b>Customer</b><br/>Brings the vehicle in with a concern>,fillcolor="#E7F0FA"];
+ B [label=<<b>Service advisor</b><br/>Opens a service order: vehicle, lot, customer, odometer, concern (BR7)>];
+ C [shape=diamond,label="Odometer not below\nlast reading? (BR15)",fillcolor="#FFF6E2"];
+ C2 [label=<<b>Service advisor</b><br/>Corrects the entry or flags it for the data owner>];
+ D [label=<<b>LotLink</b><br/>Finds the VIN and retrieves dated service orders from all lots (query Q1)>,fillcolor="#FFF4D6"];
+ R [label=<<b>LotLink</b><br/>Shows any recall matches for this VIN; POTENTIAL is not confirmed (BR13)>,fillcolor="#FFF4D6"];
+ F [label=<<b>LotLink</b><br/>Resolves documents.blob_path for earlier notes, reads them from<br/>private Azure storage and verifies sha256 (BR11)>,fillcolor="#E9F7F1"];
+ G [label=<<b>Model A</b><br/>Ranks earlier notes: same VIN, earlier visits only>,fillcolor="#FFF4D6"];
+ H [shape=diamond,label="Earlier notes\nfound?",fillcolor="#FFF6E2"];
+ I [label=<<b>Service advisor</b><br/>Reviews the suggested notes; a similarity score<br/>is a suggestion, not a diagnosis>];
+ J [shape=diamond,label="Repeat\nconcern?",fillcolor="#FFF6E2"];
+ K [label=<<b>Technician</b><br/>Diagnoses it as a repeat, referencing the earlier visit>];
+ L [label=<<b>Technician</b><br/>Carries out a routine inspection>];
+ M [label=<<b>Technician</b><br/>Writes the note; LotLink uploads it to unstructured/service_notes/<br/>and adds a documents row with blob_path and sha256 (BR10, BR11)>,fillcolor="#E9F7F1"];
+ N [label=<<b>LotLink</b><br/>Stores the advisor's review of each suggestion<br/>in lotlink_analytics (review status)>,fillcolor="#FFF4D6"];
+ S->A->B->C; C->D[label=" yes"]; C->C2[label=" no"]; C2->D;
+ D->R->F->G->H; H->I[label=" yes"]; H->L[label=" no"];
+ I->J; J->K[label=" yes"]; J->L[label=" no"];
+ K->M; L->M; M->N->E;
+}

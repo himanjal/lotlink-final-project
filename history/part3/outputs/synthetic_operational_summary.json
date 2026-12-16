@@ -1,0 +1,118 @@
+{
+  "as_of_date": "2026-11-15",
+  "synthetic_relational_records": 675,
+  "dealerships": 3,
+  "vehicles": 83,
+  "inventory_stays": 98,
+  "customers": 58,
+  "customer_source_records": 131,
+  "source_customers_multiple_dealerships": 38,
+  "sales": 63,
+  "service_orders": 127,
+  "transfers": 18,
+  "documents": 42,
+  "vehicle8_service_orders": [
+    {
+      "service_order_id": 1,
+      "opened_on": "2025-10-04",
+      "concern_code": "BRAKES",
+      "dealership_id": 2
+    },
+    {
+      "service_order_id": 7,
+      "opened_on": "2025-10-17",
+      "concern_code": "BRAKES",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 13,
+      "opened_on": "2025-12-22",
+      "concern_code": "ELECTRICAL",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 2,
+      "opened_on": "2026-01-15",
+      "concern_code": "BRAKES",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 19,
+      "opened_on": "2026-02-26",
+      "concern_code": "TIRES",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 25,
+      "opened_on": "2026-05-03",
+      "concern_code": "BRAKES",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 31,
+      "opened_on": "2026-07-08",
+      "concern_code": "BRAKES",
+      "dealership_id": 3
+    },
+    {
+      "service_order_id": 80,
+      "opened_on": "2026-09-09",
+      "concern_code": "ELECTRICAL",
+      "dealership_id": 2
+    }
+  ],
+  "inventory_summary": [
+    {
+      "dealership_name": "LotLink Brooklyn",
+      "inventory_stays": 34,
+      "mean_days": 81.6,
+      "median_days": 62.5,
+      "max_days": 306
+    },
+    {
+      "dealership_name": "LotLink Jersey City",
+      "inventory_stays": 29,
+      "mean_days": 96.8,
+      "median_days": 66.0,
+      "max_days": 375
+    },
+    {
+      "dealership_name": "LotLink Queens",
+      "inventory_stays": 35,
+      "mean_days": 85.5,
+      "median_days": 66.0,
+      "max_days": 338
+    }
+  ],
+  "service_concern_counts": [
+    {
+      "concern_code": "ELECTRICAL",
+      "count": 27
+    },
+    {
+      "concern_code": "OIL_CHANGE",
+      "count": 26
+    },
+    {
+      "concern_code": "BATTERY",
+      "count": 23
+    },
+    {
+      "concern_code": "SUSPENSION",
+      "count": 18
+    },
+    {
+      "concern_code": "BRAKES",
+      "count": 13
+    },
+    {
+      "concern_code": "ENGINE",
+      "count": 11
+    },
+    {
+      "concern_code": "TIRES",
+      "count": 9
+    }
+  ],
+  "interpretation": "Descriptive numbers only for fictional, nonrandom generated operations. No population or causal inference."
+}

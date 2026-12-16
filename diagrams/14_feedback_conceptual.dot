@@ -1,0 +1,17 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ request [label="Completed or deferred request"];
+ evidence [label="External evidence"];
+ rating [label="Decision feedback
+Usefulness, suitability and influence",fillcolor="#d9efed"];
+ outcome [label="Later assessment
+Evidence, finding and reviewer"];
+ request -> evidence [label="1 to 0..many"];
+ request -> rating [label="1 to 0..1 when evidence exists"];
+ score [label="Decision suitability\n1 to 5"];
+ task [label="Corrective action\nOwner, resolution and impact"];
+ rating -> score [label="1 to 0..1"];
+ rating -> task [label="1 to 0..1"];
+ rating -> outcome [label="optional fields on same row"];
+
+}

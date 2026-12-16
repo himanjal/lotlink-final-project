@@ -1,0 +1,19 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ {rank=same; q [label="Queens DMS"]; b [label="Brooklyn DMS"]; j [label="Jersey City DMS"]; ext [label="NHTSA public feed",fillcolor="#e4f2ed",color="#4b8d80"]}
+ integrate [label="Source mapping / validation / identity review
+Synthetic exports represent existing systems"];
+ lake [label="Azure Blob lake
+Raw source exports / notes / NHTSA",fillcolor="#e4f2ed",color="#4b8d80"];
+ ods [label="PostgreSQL Enterprise ODS
+13 operational tables; stable canonical IDs",fillcolor="#d9e9f0"];
+ worker [label="Independent Python worker
+Validate / predict / evaluate / publish",fillcolor="#e4f2ed"];
+ analytics [label="Versioned analytical & workflow schema
+Source, model, task, event and decision feedback"];
+ app [label="LotLink role workspaces
+Service / safety / trade-in"];
+ q -> integrate;b -> integrate;j -> integrate;integrate -> ods;integrate -> lake [label="retain raw"];
+ ext -> lake; lake -> worker;worker -> analytics;ods -> analytics [label="linked via vehicle IDs"];ods -> app;analytics -> app;app -> ods [label="transactions",constraint=false];
+
+}

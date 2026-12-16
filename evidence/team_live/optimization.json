@@ -1,0 +1,444 @@
+{
+  "backend": "postgresql",
+  "method": "Actual query plans for indexed application joins. No synthetic before/after performance claim.",
+  "plans": {
+    "prior_service_lookup": {
+      "sql": "SELECT lotlink.service_orders.service_order_id, lotlink.documents.document_id, lotlink.documents.blob_path \nFROM lotlink.service_orders JOIN lotlink.documents ON lotlink.documents.service_order_id = lotlink.service_orders.service_order_id \nWHERE lotlink.service_orders.vehicle_id = 8 AND lotlink.service_orders.opened_on < '2026-12-15' AND lotlink.documents.mime_type = 'text/plain' ORDER BY lotlink.service_orders.opened_on DESC",
+      "plan": [
+        [
+          "Sort  (cost=7.70..7.71 rows=3 width=59) (actual time=0.035..0.036 rows=2 loops=1)"
+        ],
+        [
+          "  Sort Key: service_orders.opened_on DESC"
+        ],
+        [
+          "  Sort Method: quicksort  Memory: 25kB"
+        ],
+        [
+          "  Buffers: shared hit=5"
+        ],
+        [
+          "  ->  Hash Join  (cost=5.03..7.68 rows=3 width=59) (actual time=0.021..0.032 rows=2 loops=1)"
+        ],
+        [
+          "        Hash Cond: (documents.service_order_id = service_orders.service_order_id)"
+        ],
+        [
+          "        Buffers: shared hit=5"
+        ],
+        [
+          "        ->  Seq Scan on documents  (cost=0.00..2.54 rows=41 width=55) (actual time=0.004..0.011 rows=41 loops=1)"
+        ],
+        [
+          "              Filter: ((mime_type)::text = 'text/plain'::text)"
+        ],
+        [
+          "              Rows Removed by Filter: 2"
+        ],
+        [
+          "              Buffers: shared hit=2"
+        ],
+        [
+          "        ->  Hash  (cost=4.92..4.92 rows=9 width=8) (actual time=0.014..0.014 rows=8 loops=1)"
+        ],
+        [
+          "              Buckets: 1024  Batches: 1  Memory Usage: 9kB"
+        ],
+        [
+          "              Buffers: shared hit=3"
+        ],
+        [
+          "              ->  Seq Scan on service_orders  (cost=0.00..4.92 rows=9 width=8) (actual time=0.002..0.010 rows=8 loops=1)"
+        ],
+        [
+          "                    Filter: ((opened_on < '2026-12-15'::date) AND (vehicle_id = 8))"
+        ],
+        [
+          "                    Rows Removed by Filter: 120"
+        ],
+        [
+          "                    Buffers: shared hit=3"
+        ],
+        [
+          "Planning:"
+        ],
+        [
+          "  Buffers: shared hit=104"
+        ],
+        [
+          "Planning Time: 0.312 ms"
+        ],
+        [
+          "Execution Time: 0.049 ms"
+        ]
+      ],
+      "returned_rows": 2,
+      "single_execution_wall_ms": 1.0984
+    },
+    "external_candidate_lookup": {
+      "sql": "SELECT lotlink_v4.external_campaigns.campaign_no, lotlink_v4.defect_predictions.category \nFROM lotlink_v4.external_campaigns JOIN (SELECT lotlink_v4.external_campaigns.campaign_no AS campaign_no, max(lotlink_v4.external_campaigns.dataset_id) AS max_id \nFROM lotlink_v4.external_campaigns GROUP BY lotlink_v4.external_campaigns.campaign_no) AS anon_1 ON lotlink_v4.external_campaigns.campaign_no = anon_1.campaign_no AND lotlink_v4.external_campaigns.dataset_id = anon_1.max_id JOIN lotlink_v4.external_applicability ON lotlink_v4.external_applicability.campaign_id = lotlink_v4.external_campaigns.id JOIN lotlink_v4.defect_predictions ON lotlink_v4.defect_predictions.campaign_id = lotlink_v4.external_campaigns.id AND lotlink_v4.defect_predictions.model_id = 2 \nWHERE lotlink_v4.external_applicability.make_key = 'FORD' AND lotlink_v4.external_applicability.model_key = 'ESCAPE' AND lotlink_v4.external_applicability.model_year = 2022 AND lotlink_v4.external_campaigns.published_on <= '2026-12-15'",
+      "plan": [
+        [
+          "Hash Join  (cost=27.42..29.21 rows=1 width=28) (actual time=0.116..0.132 rows=19 loops=1)"
+        ],
+        [
+          "  Hash Cond: (((external_campaigns_1.campaign_no)::text = (external_campaigns.campaign_no)::text) AND ((max(external_campaigns_1.dataset_id)) = external_campaigns.dataset_id))"
+        ],
+        [
+          "  Buffers: shared hit=55"
+        ],
+        [
+          "  ->  HashAggregate  (cost=14.53..15.55 rows=102 width=14) (actual time=0.034..0.042 rows=102 loops=1)"
+        ],
+        [
+          "        Group Key: external_campaigns_1.campaign_no"
+        ],
+        [
+          "        Batches: 1  Memory Usage: 24kB"
+        ],
+        [
+          "        Buffers: shared hit=13"
+        ],
+        [
+          "        ->  Seq Scan on external_campaigns external_campaigns_1  (cost=0.00..14.02 rows=102 width=14) (actual time=0.001..0.013 rows=102 loops=1)"
+        ],
+        [
+          "              Buffers: shared hit=13"
+        ],
+        [
+          "  ->  Hash  (cost=12.83..12.83 rows=4 width=32) (actual time=0.076..0.077 rows=19 loops=1)"
+        ],
+        [
+          "        Buckets: 1024  Batches: 1  Memory Usage: 10kB"
+        ],
+        [
+          "        Buffers: shared hit=42"
+        ],
+        [
+          "        ->  Nested Loop  (cost=5.41..12.83 rows=4 width=32) (actual time=0.035..0.064 rows=19 loops=1)"
+        ],
+        [
+          "              Join Filter: (external_campaigns.id = external_applicability.campaign_id)"
+        ],
+        [
+          "              Buffers: shared hit=42"
+        ],
+        [
+          "              ->  Hash Join  (cost=5.27..9.78 rows=4 width=26) (actual time=0.030..0.041 rows=19 loops=1)"
+        ],
+        [
+          "                    Hash Cond: (defect_predictions.campaign_id = external_applicability.campaign_id)"
+        ],
+        [
+          "                    Buffers: shared hit=4"
+        ],
+        [
+          "                    ->  Seq Scan on defect_predictions  (cost=0.00..4.22 rows=102 width=22) (actual time=0.006..0.013 rows=102 loops=1)"
+        ],
+        [
+          "                          Filter: (model_id = 2)"
+        ],
+        [
+          "                          Rows Removed by Filter: 76"
+        ],
+        [
+          "                          Buffers: shared hit=2"
+        ],
+        [
+          "                    ->  Hash  (cost=5.22..5.22 rows=4 width=4) (actual time=0.018..0.019 rows=19 loops=1)"
+        ],
+        [
+          "                          Buckets: 1024  Batches: 1  Memory Usage: 9kB"
+        ],
+        [
+          "                          Buffers: shared hit=2"
+        ],
+        [
+          "                          ->  Seq Scan on external_applicability  (cost=0.00..5.22 rows=4 width=4) (actual time=0.006..0.016 rows=19 loops=1)"
+        ],
+        [
+          "                                Filter: (((make_key)::text = 'FORD'::text) AND ((model_key)::text = 'ESCAPE'::text) AND (model_year = 2022))"
+        ],
+        [
+          "                                Rows Removed by Filter: 165"
+        ],
+        [
+          "                                Buffers: shared hit=2"
+        ],
+        [
+          "              ->  Index Scan using external_campaigns_pkey on external_campaigns  (cost=0.14..0.75 rows=1 width=18) (actual time=0.001..0.001 rows=1 loops=19)"
+        ],
+        [
+          "                    Index Cond: (id = defect_predictions.campaign_id)"
+        ],
+        [
+          "                    Filter: (published_on <= '2026-12-15'::date)"
+        ],
+        [
+          "                    Buffers: shared hit=38"
+        ],
+        [
+          "Planning:"
+        ],
+        [
+          "  Buffers: shared hit=112"
+        ],
+        [
+          "Planning Time: 0.587 ms"
+        ],
+        [
+          "Execution Time: 0.167 ms"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 1.8242
+    },
+    "request_evidence_join": {
+      "sql": "SELECT lotlink_v4.review_evidence.id, lotlink_v4.review_evidence.request_id, lotlink_v4.review_evidence.campaign_id, lotlink_v4.review_evidence.prediction_id, lotlink_v4.review_evidence.screened_vehicle_id, lotlink_v4.review_evidence.route_category, lotlink_v4.review_evidence.route_basis, lotlink_v4.review_evidence.reviewed_category, lotlink_v4.review_evidence.review_note, lotlink_v4.external_campaigns.id AS id_1, lotlink_v4.external_campaigns.dataset_id, lotlink_v4.external_campaigns.campaign_no, lotlink_v4.external_campaigns.published_on, lotlink_v4.external_campaigns.defect, lotlink_v4.external_campaigns.consequence, lotlink_v4.external_campaigns.remedy, lotlink_v4.external_campaigns.source_labels, lotlink_v4.external_campaigns.authoritative_category, lotlink_v4.external_campaigns.safety_flags, lotlink_v4.defect_predictions.id AS id_2, lotlink_v4.defect_predictions.campaign_id AS campaign_id_1, lotlink_v4.defect_predictions.model_id, lotlink_v4.defect_predictions.category, lotlink_v4.defect_predictions.created_at \nFROM lotlink_v4.review_evidence JOIN lotlink_v4.external_campaigns ON lotlink_v4.external_campaigns.id = lotlink_v4.review_evidence.campaign_id JOIN lotlink_v4.defect_predictions ON lotlink_v4.defect_predictions.id = lotlink_v4.review_evidence.prediction_id \nWHERE lotlink_v4.review_evidence.request_id = 2",
+      "plan": [
+        [
+          "Hash Join  (cost=6.68..21.40 rows=19 width=1058) (actual time=0.044..0.061 rows=19 loops=1)"
+        ],
+        [
+          "  Hash Cond: (external_campaigns.id = review_evidence.campaign_id)"
+        ],
+        [
+          "  Buffers: shared hit=16"
+        ],
+        [
+          "  ->  Seq Scan on external_campaigns  (cost=0.00..14.02 rows=102 width=902) (actual time=0.001..0.009 rows=102 loops=1)"
+        ],
+        [
+          "        Buffers: shared hit=13"
+        ],
+        [
+          "  ->  Hash  (cost=6.44..6.44 rows=19 width=156) (actual time=0.037..0.037 rows=19 loops=1)"
+        ],
+        [
+          "        Buckets: 1024  Batches: 1  Memory Usage: 12kB"
+        ],
+        [
+          "        Buffers: shared hit=3"
+        ],
+        [
+          "        ->  Hash Join  (cost=1.80..6.44 rows=19 width=156) (actual time=0.022..0.033 rows=19 loops=1)"
+        ],
+        [
+          "              Hash Cond: (defect_predictions.id = review_evidence.prediction_id)"
+        ],
+        [
+          "              Buffers: shared hit=3"
+        ],
+        [
+          "              ->  Seq Scan on defect_predictions  (cost=0.00..3.78 rows=178 width=38) (actual time=0.001..0.010 rows=178 loops=1)"
+        ],
+        [
+          "                    Buffers: shared hit=2"
+        ],
+        [
+          "              ->  Hash  (cost=1.56..1.56 rows=19 width=118) (actual time=0.008..0.008 rows=19 loops=1)"
+        ],
+        [
+          "                    Buckets: 1024  Batches: 1  Memory Usage: 11kB"
+        ],
+        [
+          "                    Buffers: shared hit=1"
+        ],
+        [
+          "                    ->  Seq Scan on review_evidence  (cost=0.00..1.56 rows=19 width=118) (actual time=0.004..0.006 rows=19 loops=1)"
+        ],
+        [
+          "                          Filter: (request_id = 2)"
+        ],
+        [
+          "                          Rows Removed by Filter: 26"
+        ],
+        [
+          "                          Buffers: shared hit=1"
+        ],
+        [
+          "Planning:"
+        ],
+        [
+          "  Buffers: shared hit=104"
+        ],
+        [
+          "Planning Time: 0.201 ms"
+        ],
+        [
+          "Execution Time: 0.071 ms"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 2.562
+    },
+    "decision_effectiveness": {
+      "sql": "SELECT count(*) AS eligible, count(anon_1.score) AS rated, avg(anon_1.decision) AS quality, count(anon_1.decision) AS scored, avg(anon_1.score) AS mean, count(CASE WHEN (anon_1.suitability = 'YES') THEN 1 END) AS fit, count(CASE WHEN anon_1.influenced THEN 1 END) AS influenced, count(anon_1.outcome) AS assessed, count(CASE WHEN (anon_1.outcome = 'SUPPORTED') THEN 1 END) AS supported, sum(anon_1.reviewed) AS reviewed, sum(anon_1.changed) AS changed \nFROM (SELECT lotlink_v4.workflow_requests.id AS id, lotlink_v4.workflow_requests.kind AS kind, lotlink_v4.workflow_requests.state AS state, lotlink.dealerships.dealership_name AS dealer, lotlink_v4.model_versions.name AS model, anon_2.at AS at, CASE WHEN (anon_3.ml > 0) THEN 'Includes ML' WHEN (anon_3.manual > 0) THEN 'Manual / official' ELSE 'Official only' END AS source, anon_3.reviewed AS reviewed, anon_3.changed AS changed, lotlink_v4.decision_feedback.usefulness_score AS score, lotlink_v4.decision_ratings.score AS decision, lotlink_v4.corrective_actions.category AS category, lotlink_v4.corrective_actions.owner AS owner, lotlink_v4.corrective_actions.closed_at AS closed_at, lotlink_v4.corrective_actions.impact AS impact, lotlink_v4.decision_feedback.suitability AS suitability, lotlink_v4.decision_feedback.influenced AS influenced, lotlink_v4.decision_feedback.outcome AS outcome \nFROM lotlink_v4.workflow_requests JOIN (SELECT lotlink_v4.review_evidence.request_id AS request_id, count(CASE WHEN (lotlink_v4.review_evidence.route_basis = 'ML_TEXT_ONLY' AND lotlink_v4.review_evidence.reviewed_category IS NOT NULL) THEN 1 END) AS reviewed, count(CASE WHEN (lotlink_v4.review_evidence.route_basis = 'ML_TEXT_ONLY' AND lotlink_v4.review_evidence.reviewed_category != lotlink_v4.review_evidence.route_category) THEN 1 END) AS changed, count(CASE WHEN (lotlink_v4.review_evidence.route_basis = 'ML_TEXT_ONLY') THEN 1 END) AS ml, count(CASE WHEN (lotlink_v4.review_evidence.route_basis = 'AMBIGUOUS_SOURCE_LABEL') THEN 1 END) AS manual \nFROM lotlink_v4.review_evidence GROUP BY lotlink_v4.review_evidence.request_id) AS anon_3 ON anon_3.request_id = lotlink_v4.workflow_requests.id JOIN (SELECT lotlink_v4.workflow_events.request_id AS request_id, max(lotlink_v4.workflow_events.at) AS at \nFROM lotlink_v4.workflow_events \nWHERE lotlink_v4.workflow_events.role = 'MANAGER' AND lotlink_v4.workflow_events.to_state IN ('COMPLETED', 'DEFERRED') GROUP BY lotlink_v4.workflow_events.request_id) AS anon_2 ON anon_2.request_id = lotlink_v4.workflow_requests.id JOIN lotlink.dealerships ON lotlink.dealerships.dealership_id = lotlink_v4.workflow_requests.dealership_id LEFT OUTER JOIN lotlink_v4.model_versions ON lotlink_v4.model_versions.id = lotlink_v4.workflow_requests.model_id LEFT OUTER JOIN lotlink_v4.decision_feedback ON lotlink_v4.decision_feedback.request_id = lotlink_v4.workflow_requests.id LEFT OUTER JOIN lotlink_v4.decision_ratings ON lotlink_v4.decision_ratings.request_id = lotlink_v4.workflow_requests.id LEFT OUTER JOIN lotlink_v4.corrective_actions ON lotlink_v4.corrective_actions.request_id = lotlink_v4.workflow_requests.id \nWHERE lotlink_v4.workflow_requests.state IN ('COMPLETED', 'DEFERRED')) AS anon_1",
+      "plan": [
+        [
+          "Aggregate  (cost=7.77..7.78 rows=1 width=184) (actual time=0.087..0.088 rows=1 loops=1)"
+        ],
+        [
+          "  Buffers: shared hit=18"
+        ],
+        [
+          "  ->  Nested Loop Left Join  (cost=3.31..7.73 rows=1 width=40) (actual time=0.042..0.059 rows=4 loops=1)"
+        ],
+        [
+          "        Join Filter: (decision_ratings.request_id = workflow_requests.id)"
+        ],
+        [
+          "        Rows Removed by Join Filter: 5"
+        ],
+        [
+          "        Buffers: shared hit=18"
+        ],
+        [
+          "        ->  Nested Loop Left Join  (cost=3.31..6.68 rows=1 width=40) (actual time=0.040..0.055 rows=4 loops=1)"
+        ],
+        [
+          "              Join Filter: (decision_feedback.request_id = workflow_requests.id)"
+        ],
+        [
+          "              Rows Removed by Join Filter: 5"
+        ],
+        [
+          "              Buffers: shared hit=14"
+        ],
+        [
+          "              ->  Nested Loop  (cost=3.31..5.64 rows=1 width=20) (actual time=0.038..0.050 rows=4 loops=1)"
+        ],
+        [
+          "                    Join Filter: (dealerships.dealership_id = workflow_requests.dealership_id)"
+        ],
+        [
+          "                    Rows Removed by Join Filter: 2"
+        ],
+        [
+          "                    Buffers: shared hit=10"
+        ],
+        [
+          "                    ->  Nested Loop  (cost=3.31..4.57 rows=1 width=24) (actual time=0.036..0.045 rows=4 loops=1)"
+        ],
+        [
+          "                          Join Filter: (workflow_requests.id = review_evidence.request_id)"
+        ],
+        [
+          "                          Rows Removed by Join Filter: 6"
+        ],
+        [
+          "                          Buffers: shared hit=6"
+        ],
+        [
+          "                          ->  Nested Loop  (cost=1.19..2.32 rows=1 width=12) (actual time=0.020..0.027 rows=4 loops=1)"
+        ],
+        [
+          "                                Join Filter: (workflow_requests.id = workflow_events.request_id)"
+        ],
+        [
+          "                                Rows Removed by Join Filter: 6"
+        ],
+        [
+          "                                Buffers: shared hit=5"
+        ],
+        [
+          "                                ->  GroupAggregate  (cost=1.19..1.21 rows=1 width=12) (actual time=0.016..0.018 rows=4 loops=1)"
+        ],
+        [
+          "                                      Group Key: workflow_events.request_id"
+        ],
+        [
+          "                                      Buffers: shared hit=1"
+        ],
+        [
+          "                                      ->  Sort  (cost=1.19..1.19 rows=1 width=4) (actual time=0.014..0.015 rows=4 loops=1)"
+        ],
+        [
+          "                                            Sort Key: workflow_events.request_id"
+        ],
+        [
+          "                                            Sort Method: quicksort  Memory: 25kB"
+        ],
+        [
+          "                                            Buffers: shared hit=1"
+        ],
+        [
+          "                                            ->  Seq Scan on workflow_events  (cost=0.00..1.18 rows=1 width=4) (actual time=0.006..0.007 rows=4 loops=1)"
+        ],
+        [
+          "                                                  Filter: (((to_state)::text = ANY ('{COMPLETED,DEFERRED}'::text[])) AND ((role)::text = 'MANAGER'::text))"
+        ],
+        [
+          "                                                  Rows Removed by Filter: 8"
+        ],
+        [
+          "                                                  Buffers: shared hit=1"
+        ],
+        [
+          "                                ->  Seq Scan on workflow_requests  (cost=0.00..1.05 rows=4 width=8) (actual time=0.001..0.001 rows=2 loops=4)"
+        ],
+        [
+          "                                      Filter: ((state)::text = ANY ('{COMPLETED,DEFERRED}'::text[]))"
+        ],
+        [
+          "                                      Buffers: shared hit=4"
+        ],
+        [
+          "                          ->  HashAggregate  (cost=2.12..2.17 rows=4 width=36) (actual time=0.004..0.004 rows=2 loops=4)"
+        ],
+        [
+          "                                Group Key: review_evidence.request_id"
+        ],
+        [
+          "                                Batches: 1  Memory Usage: 24kB"
+        ],
+        [
+          "                                Buffers: shared hit=1"
+        ],
+        [
+          "                                ->  Seq Scan on review_evidence  (cost=0.00..1.45 rows=45 width=62) (actual time=0.002..0.004 rows=45 loops=1)"
+        ],
+        [
+          "                                      Buffers: shared hit=1"
+        ],
+        [
+          "                    ->  Seq Scan on dealerships  (cost=0.00..1.03 rows=3 width=4) (actual time=0.001..0.001 rows=2 loops=4)"
+        ],
+        [
+          "                          Buffers: shared hit=4"
+        ],
+        [
+          "              ->  Seq Scan on decision_feedback  (cost=0.00..1.02 rows=2 width=24) (actual time=0.000..0.000 rows=2 loops=4)"
+        ],
+        [
+          "                    Buffers: shared hit=4"
+        ],
+        [
+          "        ->  Seq Scan on decision_ratings  (cost=0.00..1.02 rows=2 width=8) (actual time=0.000..0.000 rows=2 loops=4)"
+        ],
+        [
+          "              Buffers: shared hit=4"
+        ],
+        [
+          "Planning:"
+        ],
+        [
+          "  Buffers: shared hit=225"
+        ],
+        [
+          "Planning Time: 0.938 ms"
+        ],
+        [
+          "Execution Time: 0.124 ms"
+        ]
+      ],
+      "returned_rows": 1,
+      "single_execution_wall_ms": 4.1094
+    }
+  },
+  "request_detail_orm": {
+    "select_count": 7,
+    "status_code": 200,
+    "design": "Batch joins for all campaign evidence and notes; no query per campaign."
+  }
+}

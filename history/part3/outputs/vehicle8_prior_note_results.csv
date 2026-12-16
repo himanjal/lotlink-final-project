@@ -1,0 +1,2 @@
+query_service_order_id,prior_service_order_id,prior_blob_path,query_opened_on,prior_opened_on,similarity,same_concern_code
+2,1,unstructured/service_notes/service_order_001.txt,2026-01-15,2025-10-04,0.31652105499693833,True

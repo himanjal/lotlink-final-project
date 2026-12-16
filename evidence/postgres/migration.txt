@@ -1,0 +1,2 @@
+Fresh generated PostgreSQL DDL passed
+Upgrade and repeated application passed on disposable PostgreSQL 16.2

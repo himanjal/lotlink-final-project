@@ -1,0 +1,1 @@
+Chromium rendering of actual HTTP response bodies; direct browser navigation was blocked by environment policy. No response content fabricated.

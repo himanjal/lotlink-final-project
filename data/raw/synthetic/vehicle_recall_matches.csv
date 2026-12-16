@@ -1,0 +1,32 @@
+vehicle_recall_match_id,vehicle_id,recall_campaign_id,match_basis,verification_status,checked_on,notes
+1,1,1,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+2,2,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+3,3,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+4,4,4,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+5,5,5,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+6,6,6,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+7,9,1,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+8,10,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+9,11,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+10,12,4,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening; never verified at VIN level
+11,21,5,SYNTHETIC_VIN_CHECK,VERIFIED_AFFECTED,2026-11-15,FICTIONAL VIN-level check against synthetic campaign DEMO-RCL-005; not an NHTSA determination
+12,25,1,SYNTHETIC_VIN_CHECK,VERIFIED_NOT_AFFECTED,2026-11-15,FICTIONAL VIN-level check against synthetic campaign DEMO-RCL-001; not an NHTSA determination
+13,27,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+14,33,1,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+15,34,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+16,41,1,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+17,42,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+18,51,1,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+19,52,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+20,53,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+21,54,5,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+22,73,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+23,74,3,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+24,75,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+25,77,6,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+26,78,5,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+27,79,6,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+28,80,6,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+29,81,4,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+30,82,2,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level
+31,83,5,YEAR_MAKE_MODEL,POTENTIAL,2026-11-15,Fictional model-level screening of current inventory; never verified at VIN level

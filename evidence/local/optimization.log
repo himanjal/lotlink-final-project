@@ -1,0 +1,98 @@
+{
+  "backend": "sqlite",
+  "method": "Actual query plans for indexed application joins. No synthetic before/after performance claim.",
+  "plans": {
+    "prior_service_lookup": {
+      "sql": "SELECT service_orders.service_order_id, documents.document_id, documents.blob_path \nFROM service_orders JOIN documents ON documents.service_order_id = service_orders.service_order_id \nWHERE service_orders.vehicle_id = 8 AND service_orders.opened_on < '2026-12-14' AND documents.mime_type = 'text/plain' ORDER BY service_orders.opened_on DESC",
+      "plan": [
+        [
+          5,
+          0,
+          0,
+          "SEARCH service_orders USING COVERING INDEX ix_service_vehicle_open (vehicle_id=? AND opened_on<?)"
+        ],
+        [
+          11,
+          0,
+          0,
+          "SEARCH documents USING INDEX ix_documents_service_order (service_order_id=?)"
+        ]
+      ],
+      "returned_rows": 2,
+      "single_execution_wall_ms": 1.7253
+    },
+    "external_candidate_lookup": {
+      "sql": "SELECT external_campaigns.campaign_no, defect_predictions.category \nFROM external_campaigns JOIN (SELECT external_campaigns.campaign_no AS campaign_no, max(external_campaigns.dataset_id) AS max_id \nFROM external_campaigns GROUP BY external_campaigns.campaign_no) AS anon_1 ON external_campaigns.campaign_no = anon_1.campaign_no AND external_campaigns.dataset_id = anon_1.max_id JOIN external_applicability ON external_applicability.campaign_id = external_campaigns.id JOIN defect_predictions ON defect_predictions.campaign_id = external_campaigns.id AND defect_predictions.model_id = 2 \nWHERE external_applicability.make_key = 'FORD' AND external_applicability.model_key = 'ESCAPE' AND external_applicability.model_year = 2022 AND external_campaigns.published_on <= '2026-12-14'",
+      "plan": [
+        [
+          2,
+          0,
+          0,
+          "CO-ROUTINE anon_1"
+        ],
+        [
+          8,
+          2,
+          0,
+          "SCAN external_campaigns USING COVERING INDEX ix_v4_campaign_version"
+        ],
+        [
+          44,
+          0,
+          0,
+          "SEARCH external_applicability USING INDEX ix_v4_applicability_ymm (make_key=? AND model_key=? AND model_year=?)"
+        ],
+        [
+          51,
+          0,
+          0,
+          "SEARCH external_campaigns USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          56,
+          0,
+          0,
+          "SEARCH defect_predictions USING INDEX sqlite_autoindex_defect_predictions_1 (campaign_id=? AND model_id=?)"
+        ],
+        [
+          76,
+          0,
+          0,
+          "SEARCH anon_1 USING AUTOMATIC COVERING INDEX (campaign_no=?)"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 2.9961
+    },
+    "request_evidence_join": {
+      "sql": "SELECT review_evidence.id, review_evidence.request_id, review_evidence.campaign_id, review_evidence.prediction_id, review_evidence.screened_vehicle_id, review_evidence.route_category, review_evidence.route_basis, review_evidence.reviewed_category, review_evidence.review_note, external_campaigns.id AS id_1, external_campaigns.dataset_id, external_campaigns.campaign_no, external_campaigns.published_on, external_campaigns.defect, external_campaigns.consequence, external_campaigns.remedy, external_campaigns.source_labels, external_campaigns.authoritative_category, external_campaigns.safety_flags, defect_predictions.id AS id_2, defect_predictions.campaign_id AS campaign_id_1, defect_predictions.model_id, defect_predictions.category, defect_predictions.created_at \nFROM review_evidence JOIN external_campaigns ON external_campaigns.id = review_evidence.campaign_id JOIN defect_predictions ON defect_predictions.id = review_evidence.prediction_id \nWHERE review_evidence.request_id = 2",
+      "plan": [
+        [
+          5,
+          0,
+          0,
+          "SEARCH review_evidence USING INDEX sqlite_autoindex_review_evidence_1 (request_id=?)"
+        ],
+        [
+          10,
+          0,
+          0,
+          "SEARCH external_campaigns USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        [
+          13,
+          0,
+          0,
+          "SEARCH defect_predictions USING INTEGER PRIMARY KEY (rowid=?)"
+        ]
+      ],
+      "returned_rows": 19,
+      "single_execution_wall_ms": 2.2208
+    }
+  },
+  "request_detail_orm": {
+    "select_count": 6,
+    "status_code": 200,
+    "design": "Batch joins for all campaign evidence and notes; no query per campaign."
+  }
+}

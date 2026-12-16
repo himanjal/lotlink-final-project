@@ -1,0 +1,11 @@
+LotLink FICTIONAL service note
+Service order 6 | Opened 2025-10-06 | Closed 2025-10-07
+Dealership: LotLink Brooklyn (LOT-B)
+Vehicle: 2019 Toyota Camry | VIN ZZZ00000000000001 | Vehicle ID 1
+Odometer: 39,170 miles | Customer ID 4
+Concern: SUSPENSION | Total cost USD 223.00 | Status CLOSED
+Summary on file: Inspect suspension concerns; routine diagnostic
+Inspection: Measured ride height and checked mounts.
+Observations: Clunk over bumps from a worn link.
+Work performed / recommendation: Fitted a new strut; alignment recommended.
+No real customer or vehicle data is present.

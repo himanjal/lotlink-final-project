@@ -1,0 +1,113 @@
+source_csv,source_field,logical_table,logical_attribute,postgresql_type,required,key_or_relationship,handling,provenance
+dealerships.csv,dealership_id,dealerships,dealership_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,dealership_code,dealerships,dealership_code,VARCHAR(12),Yes,AK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,dealership_name,dealerships,dealership_name,VARCHAR(100),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,city,dealerships,city,VARCHAR(80),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,state_code,dealerships,state_code,CHAR(2),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,opened_on,dealerships,opened_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+dealerships.csv,status,dealerships,status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,source_system_id,source_systems,source_system_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,source_name,source_systems,source_name,VARCHAR(80),Yes,AK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,source_kind,source_systems,source_kind,VARCHAR(30),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,dealership_id,source_systems,dealership_id,INTEGER,No,FK -> dealerships,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,file_format,source_systems,file_format,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,is_synthetic,source_systems,is_synthetic,BOOLEAN,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,source_url,source_systems,source_url,TEXT,No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,data_owner,source_systems,data_owner,VARCHAR(80),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+source_systems.csv,notes,source_systems,notes,TEXT,No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,customer_id,customers,customer_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,first_name,customers,first_name,VARCHAR(60),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,last_name,customers,last_name,VARCHAR(60),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,email,customers,email,VARCHAR(150),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,phone,customers,phone,VARCHAR(25),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,created_on,customers,created_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customers.csv,customer_status,customers,customer_status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+customer_source_records.csv,customer_source_record_id,customer_source_records,customer_source_record_id,INTEGER,Yes,PK,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,customer_id,customer_source_records,customer_id,INTEGER,No,FK -> customers,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,source_system_id,customer_source_records,source_system_id,INTEGER,Yes,FK -> source_systems,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,source_customer_key,customer_source_records,source_customer_key,VARCHAR(40),Yes,,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,raw_first_name,customer_source_records,raw_first_name,VARCHAR(60),Yes,,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,raw_last_name,customer_source_records,raw_last_name,VARCHAR(60),Yes,,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,raw_email,customer_source_records,raw_email,VARCHAR(150),No,,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,match_status,customer_source_records,match_status,VARCHAR(20),Yes,,preserve source string; only link canonical ID after review,synthetic operational
+customer_source_records.csv,captured_at,customer_source_records,captured_at,TIMESTAMP,Yes,,preserve source string; only link canonical ID after review,synthetic operational
+vehicles.csv,vehicle_id,vehicles,vehicle_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,vin,vehicles,vin,CHAR(17),Yes,AK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,make,vehicles,make,VARCHAR(40),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,model,vehicles,model,VARCHAR(60),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,model_year,vehicles,model_year,SMALLINT,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,trim,vehicles,trim,VARCHAR(50),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,body_style,vehicles,body_style,VARCHAR(40),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,fuel_type,vehicles,fuel_type,VARCHAR(30),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicles.csv,created_on,vehicles,created_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,inventory_id,inventory_records,inventory_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,vehicle_id,inventory_records,vehicle_id,INTEGER,Yes,FK -> vehicles,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,dealership_id,inventory_records,dealership_id,INTEGER,Yes,FK -> dealerships,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,source_system_id,inventory_records,source_system_id,INTEGER,Yes,FK -> source_systems,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,arrival_date,inventory_records,arrival_date,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,departure_date,inventory_records,departure_date,DATE,No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,inventory_status,inventory_records,inventory_status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,acquisition_type,inventory_records,acquisition_type,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,acquisition_cost,inventory_records,acquisition_cost,"NUMERIC(12,2)",No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+inventory_records.csv,asking_price,inventory_records,asking_price,"NUMERIC(12,2)",Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,transfer_id,vehicle_transfers,transfer_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,vehicle_id,vehicle_transfers,vehicle_id,INTEGER,Yes,FK -> vehicles,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,from_dealership_id,vehicle_transfers,from_dealership_id,INTEGER,Yes,FK -> dealerships,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,to_dealership_id,vehicle_transfers,to_dealership_id,INTEGER,Yes,FK -> dealerships,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,transfer_date,vehicle_transfers,transfer_date,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,reason,vehicle_transfers,reason,VARCHAR(80),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_transfers.csv,transfer_status,vehicle_transfers,transfer_status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,sale_id,sales,sale_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,inventory_id,sales,inventory_id,INTEGER,Yes,FK -> inventory_records,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,customer_id,sales,customer_id,INTEGER,Yes,FK -> customers,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,source_system_id,sales,source_system_id,INTEGER,Yes,FK -> source_systems,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,sale_date,sales,sale_date,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,sale_price,sales,sale_price,"NUMERIC(12,2)",Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+sales.csv,sale_status,sales,sale_status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,trade_in_id,trade_ins,trade_in_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,sale_id,trade_ins,sale_id,INTEGER,Yes,FK -> sales,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,trade_in_vehicle_id,trade_ins,trade_in_vehicle_id,INTEGER,Yes,FK -> vehicles,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,appraisal_amount,trade_ins,appraisal_amount,"NUMERIC(12,2)",Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,credit_amount,trade_ins,credit_amount,"NUMERIC(12,2)",Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+trade_ins.csv,received_on,trade_ins,received_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,service_order_id,service_orders,service_order_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,vehicle_id,service_orders,vehicle_id,INTEGER,Yes,FK -> vehicles,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,dealership_id,service_orders,dealership_id,INTEGER,Yes,FK -> dealerships,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,customer_id,service_orders,customer_id,INTEGER,No,FK -> customers,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,source_system_id,service_orders,source_system_id,INTEGER,Yes,FK -> source_systems,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,opened_on,service_orders,opened_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,closed_on,service_orders,closed_on,DATE,No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,odometer_miles,service_orders,odometer_miles,INTEGER,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,concern_code,service_orders,concern_code,VARCHAR(30),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,service_summary,service_orders,service_summary,VARCHAR(200),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,total_cost,service_orders,total_cost,"NUMERIC(12,2)",Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+service_orders.csv,service_status,service_orders,service_status,VARCHAR(20),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,document_id,documents,document_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,source_system_id,documents,source_system_id,INTEGER,Yes,FK -> source_systems,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,sale_id,documents,sale_id,INTEGER,No,FK -> sales,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,service_order_id,documents,service_order_id,INTEGER,No,FK -> service_orders,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,vehicle_id,documents,vehicle_id,INTEGER,No,FK -> vehicles,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,blob_path,documents,blob_path,TEXT,Yes,,exact Azure relative blob object key; validate uploaded file exists,synthetic operational
+documents.csv,file_name,documents,file_name,VARCHAR(180),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,mime_type,documents,mime_type,VARCHAR(80),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,uploaded_at,documents,uploaded_at,TIMESTAMP,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,sha256,documents,sha256,CHAR(64),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+documents.csv,is_synthetic,documents,is_synthetic,BOOLEAN,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,recall_campaign_id,recall_campaigns,recall_campaign_id,INTEGER,Yes,PK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,campaign_number,recall_campaigns,campaign_number,VARCHAR(30),Yes,AK,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,make,recall_campaigns,make,VARCHAR(40),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,model,recall_campaigns,model,VARCHAR(60),Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,model_year_start,recall_campaigns,model_year_start,SMALLINT,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,model_year_end,recall_campaigns,model_year_end,SMALLINT,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,component,recall_campaigns,component,VARCHAR(80),No,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,summary,recall_campaigns,summary,TEXT,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,published_on,recall_campaigns,published_on,DATE,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,source_system_id,recall_campaigns,source_system_id,INTEGER,Yes,FK -> source_systems,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+recall_campaigns.csv,is_synthetic,recall_campaigns,is_synthetic,BOOLEAN,Yes,,copy into staging / normalize on load; preserve raw file in Azure,synthetic operational
+vehicle_recall_matches.csv,vehicle_recall_match_id,vehicle_recall_matches,vehicle_recall_match_id,INTEGER,Yes,PK,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,vehicle_id,vehicle_recall_matches,vehicle_id,INTEGER,Yes,FK -> vehicles,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,recall_campaign_id,vehicle_recall_matches,recall_campaign_id,INTEGER,Yes,FK -> recall_campaigns,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,match_basis,vehicle_recall_matches,match_basis,VARCHAR(30),Yes,,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,verification_status,vehicle_recall_matches,verification_status,VARCHAR(30),Yes,,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,checked_on,vehicle_recall_matches,checked_on,DATE,Yes,,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational
+vehicle_recall_matches.csv,notes,vehicle_recall_matches,notes,TEXT,No,,potential Y/M/M match only; no automated VIN-level safety conclusion,synthetic operational

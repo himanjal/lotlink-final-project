@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 2 | Opened 2026-01-15 | Closed 2026-01-17
+Dealership: LotLink Jersey City (LOT-C)
+Vehicle: 2019 Honda CR-V | VIN ZZZ00000000000008 | Vehicle ID 8
+Odometer: 34,390 miles | Customer ID 1
+Concern: BRAKES | Total cost USD 131.00 | Status CLOSED
+Summary on file: Repeat brake noise reported; review prior service notes
+Cross-location history: service order 1 on 2025-10-04 at LotLink Brooklyn covered the same concern; this looks like a repeat concern.
+Inspection: Checked pads, rotors and fluid level.
+Observations: Pad wear near minimum and light rotor scoring.
+Work performed / recommendation: Recommend replacing front pads and resurfacing or replacing rotors; re-inspect at next visit. Repeat concern flagged for service manager review.
+No real customer or vehicle data is present.

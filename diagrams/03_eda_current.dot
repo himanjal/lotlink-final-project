@@ -1,0 +1,11 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ subgraph cluster {label="Current state — isolated source systems";color="#afbdc7"; q [label="Queens DMS
+Customer / vehicle / sale"]; b [label="Brooklyn DMS
+Customer / vehicle / service"]; j [label="Jersey City DMS
+Customer / inventory / service"];{rank=same;q;b;j}}
+ q -> manual [style=dashed];b -> manual [style=dashed];j -> manual [style=dashed];manual [label="Manual reconciliation
+Incomplete cross-location history",fillcolor="#fff0da",color="#b18956"];
+ manual -> staff [label="Incomplete view"]; staff [label="Sales, service and inventory staff"];
+
+}

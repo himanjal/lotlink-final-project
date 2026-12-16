@@ -1,0 +1,57 @@
+"""Run once on a disposable acceptance replay. Writes one simulated review."""
+import argparse
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+p=argparse.ArgumentParser()
+p.add_argument('--chromium')
+p.add_argument('--base',default='http://127.0.0.1:8501')
+p.add_argument('--out',type=Path,required=True)
+a=p.parse_args()
+a.out.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=a.chromium,args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1440,'height':1060})
+    page.set_default_timeout(5000)
+    page.goto(a.base+'/effectiveness')
+    assert '3.50 / 5' in page.inner_text('body') and '3.00 / 5' in page.inner_text('body')
+    page.screenshot(path=str(a.out/'dashboard.png'),full_page=True)
+    page.locator('#reviews').screenshot(path=str(a.out/'watchlist.png'))
+    page.select_option('#model',page.locator('#model option').nth(1).get_attribute('value'))
+    page.click('text=Apply filters')
+    assert '2.00 / 5' in page.inner_text('body')
+    page.goto(a.base+'/effectiveness')
+    page.click('text=#1 · Assign review')
+    base=a.base+'/requests/1/actions/'
+    payload=dict(category='DATA',owner='Demo manager',plan='Verify that updated campaigns reach the reviewer before disposition.')
+    close=dict(closer='Demo analyst',resolution='Checked the replay log and confirmed a second review after the source update.')
+    impact=dict(checker='Demo supervisor',impact='UNCLEAR',proof='Only one updated review is available. Compare the next batch before drawing a conclusion.')
+    def rejected(step,data):
+        assert page.request.post(base+step,form=data).status==400
+    rejected('close',close)
+    rejected('open',dict(payload,owner=' '))
+    def submit(data,button):
+        for k,v in data.items():
+            if k in ('category','impact'):page.select_option('#'+k,v)
+            else:page.fill('#'+k,v)
+        page.click('text='+button)
+    submit(payload,'Assign review')
+    page.wait_for_selector('#resolution')
+    rejected('open',payload)
+    rejected('check',impact)
+    page.locator('#action').screenshot(path=str(a.out/'assigned.png'))
+    submit(close,'Mark completed')
+    page.wait_for_selector('#impact')
+    rejected('close',close)
+    rejected('check',dict(impact,proof=' '))
+    submit(impact,'Save impact review')
+    page.wait_for_selector('text=Impact review · Unclear')
+    rejected('check',impact)
+    page.reload()
+    assert impact['proof'] in page.inner_text('body')
+    page.locator('#action').screenshot(path=str(a.out/'resolved.png'))
+    page.goto(a.base+'/effectiveness')
+    assert '#1 · Unclear' in page.inner_text('body') and '3.50 / 5' in page.inner_text('body')
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    browser.close()
+print('PASS Separate averages, model filter, assignment, completion, impact review, reload, unchanged averages and mobile width. Seven invalid or duplicate transitions rejected.')

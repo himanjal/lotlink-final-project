@@ -1,0 +1,11 @@
+{
+  "status": "PUBLISHED",
+  "dataset_id": 1,
+  "rows": 923,
+  "incoming_campaigns": 102,
+  "latest_campaigns": 102,
+  "active_model": "part3-full-refit-102",
+  "new_predictions": 102,
+  "retrain": "deferred: fewer than two new eligible campaigns per class",
+  "eligible": 0
+}

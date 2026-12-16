@@ -1,0 +1,20 @@
+# Small CPU batch inference/validation job. No costly 16-model retraining in Azure.
+# The classifier and note-retrieval models were trained and evaluated locally.
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: lotlink-part3-hybrid-analytics
+display_name: lotlink-batch-analytics-verified-models
+code: ..
+command: >-
+  python code/run_cloud_analytics.py --root . --out ${{outputs.analytics_results}}
+outputs:
+  analytics_results:
+    type: uri_folder
+    mode: rw_mount
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04
+  conda_file: conda_fast.yml
+compute: azureml:cpu-cluster
+description: >-
+  Execute prepared SVM and document-retrieval models on cloud CPU compute.
+  Save reproducible results without joining real recall records to fictional VINs.

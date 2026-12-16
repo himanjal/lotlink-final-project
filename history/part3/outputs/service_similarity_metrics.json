@@ -1,0 +1,27 @@
+{
+  "experiment": "TF-IDF document retrieval for earlier technician notes",
+  "number_notes": 19,
+  "vectorization": "unigrams+bigrams; body inspection/observations/action only",
+  "evaluation_proxy": "same service_orders.concern_code (not independent human relevance labels)",
+  "eligible_queries_with_same_category_peer": 17,
+  "proxy_precision_at_1": 1.0,
+  "proxy_precision_at_3": 0.7058823529411765,
+  "random_peer_same_category_probability": 0.16339869281045755,
+  "vehicle8_prior_service_matches": [
+    {
+      "query_service_order_id": "2",
+      "prior_service_order_id": "1",
+      "prior_blob_path": "unstructured/service_notes/service_order_001.txt",
+      "query_opened_on": "2026-01-15",
+      "prior_opened_on": "2025-10-04",
+      "similarity": 0.31652105499693833,
+      "same_concern_code": true
+    }
+  ],
+  "limitations": [
+    "small synthetic and formulaic note corpus",
+    "proxy concern code not human relevance labels",
+    "recall classifier is not assumed transferable to technician language",
+    "similarity alone cannot infer mechanical causation"
+  ]
+}

@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 44 | Date: 2026-03-11
+Dealership: LotLink Brooklyn (LOT-B)
+Customer ID: 39
+Vehicle: 2020 Subaru Outback | VIN ZZZ00000000000056 | Inventory ID 70
+
+Line items:
+  Vehicle price        USD 14,688.00
+  Net amount due       USD 14,688.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

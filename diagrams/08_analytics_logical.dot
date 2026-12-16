@@ -1,0 +1,15 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=LR; node [shape=record,style="filled",fillcolor="#edf4f7",fontsize=10];
+dataset_versions [label="{dataset_versions|PK id\lsha256\lpath\lrow_count\l}}"];
+model_versions [label="{model_versions|PK id\lname\lpath\lsha256\lcreated_at\lstatus\l}}"];
+pipeline_runs [label="{pipeline_runs|PK id\lpath\lsha256\lFK dataset_id\lFK model_id\lstatus\ldetail\l}}"];
+model_versions -> pipeline_runs [label="model_id  0..1:0..N"];
+dataset_versions -> pipeline_runs [label="dataset_id  0..1:0..N"];
+external_campaigns [label="{external_campaigns|PK id\lFK dataset_id\lcampaign_no\lauthoritative_category\l}}"];
+dataset_versions -> external_campaigns [label="dataset_id  1:0..N"];
+external_applicability [label="{external_applicability|PK id\lFK campaign_id\lmake_key\lmodel_key\lmodel_year\l}}"];
+external_campaigns -> external_applicability [label="campaign_id  1:0..N"];
+defect_predictions [label="{defect_predictions|PK id\lFK campaign_id\lFK model_id\lcategory\lcreated_at\l}}"];
+model_versions -> defect_predictions [label="model_id  1:0..N"];
+external_campaigns -> defect_predictions [label="campaign_id  1:0..N"];
+}

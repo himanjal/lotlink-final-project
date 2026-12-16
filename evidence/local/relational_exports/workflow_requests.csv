@@ -1,0 +1,5 @@
+id,kind,vehicle_id,customer_id,service_order_id,inventory_id,trade_vehicle_id,sale_id,dealership_id,created_at,state,route,request_note,appraisal,sale_price,credit,model_id
+1,SAFETY,74,,,,,,1,2026-12-14 22:35:53.372326,DEFERRED,ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL,Initial screening before replay update.,,,,1
+2,SAFETY,74,,,,,,1,2026-12-14 22:35:55.457665,DEFERRED,ELECTRONICS_ASSISTANCE / EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / POWERTRAIN_FUEL,New request after independent data publication.,,,,2
+3,SERVICE,8,1,128,,,,3,2026-12-14 22:35:55.506849,COMPLETED,EQUIPMENT_BODY_VISIBILITY / MANUAL_COMPONENT_REVIEW / OCCUPANT_SAFETY / POWERTRAIN_FUEL,"Brake noise, pad wear, rotor scoring and brake fluid inspection.",,,,2
+4,TRADE_IN,21,57,,21,40,64,1,2026-12-14 22:35:55.560677,COMPLETED,CHASSIS_BRAKES / ELECTRONICS_ASSISTANCE / OCCUPANT_SAFETY / POWERTRAIN_FUEL,Returning-customer appraisal with both vehicles screened.,8000.00,22000.00,7500.00,2

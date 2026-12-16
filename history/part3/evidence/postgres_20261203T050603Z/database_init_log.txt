@@ -1,0 +1,134 @@
+== 00_lotlink_schema.sql
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+== 01_load_data.sql
+BEGIN
+SET
+COPY 3
+ setval 
+--------
+      3
+(1 row)
+
+COPY 6
+ setval 
+--------
+      6
+(1 row)
+
+COPY 58
+ setval 
+--------
+     58
+(1 row)
+
+COPY 83
+ setval 
+--------
+     83
+(1 row)
+
+COPY 131
+ setval 
+--------
+    131
+(1 row)
+
+COPY 98
+ setval 
+--------
+     98
+(1 row)
+
+COPY 18
+ setval 
+--------
+     18
+(1 row)
+
+COPY 63
+ setval 
+--------
+     63
+(1 row)
+
+COPY 9
+ setval 
+--------
+      9
+(1 row)
+
+COPY 127
+ setval 
+--------
+    127
+(1 row)
+
+COPY 42
+ setval 
+--------
+     42
+(1 row)
+
+COPY 6
+ setval 
+--------
+      6
+(1 row)
+
+COPY 31
+ setval 
+--------
+     31
+(1 row)
+
+COMMIT
+ANALYZE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+== 02_physical_extensions.sql
+SET
+SELECT 98
+CREATE INDEX
+CREATE INDEX
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+== 03_load_analytics.sql
+COPY 26
+COPY 6

@@ -1,0 +1,19 @@
+transfer_id,vehicle_id,from_dealership_id,to_dealership_id,transfer_date,reason,transfer_status
+1,1,2,3,2025-04-09,Inventory balancing,COMPLETED
+2,2,3,1,2025-04-18,Inventory balancing,COMPLETED
+3,3,1,2,2025-04-27,Inventory balancing,COMPLETED
+4,4,2,3,2025-05-06,Inventory balancing,COMPLETED
+5,5,3,1,2025-05-15,Inventory balancing,COMPLETED
+6,6,1,2,2025-05-24,Inventory balancing,COMPLETED
+7,7,2,3,2025-06-02,Inventory balancing,COMPLETED
+8,8,3,1,2025-06-11,Inventory balancing,COMPLETED
+9,9,1,2,2025-06-20,Inventory balancing,COMPLETED
+10,10,2,3,2025-06-29,Inventory balancing,COMPLETED
+11,25,2,1,2026-09-10,Customer request,CANCELLED
+12,31,2,3,2026-11-12,Inventory balancing,IN_TRANSIT
+13,33,1,2,2026-11-14,Inventory balancing,PLANNED
+14,43,3,1,2026-03-02,Inventory balancing,COMPLETED
+15,44,1,2,2026-03-16,Inventory balancing,COMPLETED
+16,55,2,1,2025-12-22,Inventory balancing,COMPLETED
+17,56,1,2,2026-01-08,Inventory balancing,COMPLETED
+18,57,2,1,2026-02-01,Customer request,COMPLETED

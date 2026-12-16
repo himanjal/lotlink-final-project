@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 65 | Opened 2025-11-15 | Closed 2025-11-18
+Dealership: LotLink Brooklyn (LOT-B)
+Vehicle: 2023 Nissan Rogue | VIN ZZZ00000000000005 | Vehicle ID 5
+Odometer: 19,489 miles | Customer ID 16
+Concern: ELECTRICAL | Total cost USD 640.00 | Status CLOSED
+Summary on file: Repeat electrical reported; review prior service notes
+Cross-location history: service order 36 on 2025-08-25 at LotLink Queens covered the same concern; this looks like a repeat concern.
+Inspection: Checked fuses, grounds and connectors.
+Observations: Corroded connector causing a flickering circuit.
+Work performed / recommendation: Replaced the fuse and secured the ground.
+No real customer or vehicle data is present.

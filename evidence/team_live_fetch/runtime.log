@@ -1,0 +1,1016 @@
+worker-1  | []
+worker-1  | []
+worker-1  | []
+app-1     | INFO:     Started server process [1]
+app-1     | INFO:     Waiting for application startup.
+app-1     | INFO:     Application startup complete.
+app-1     | INFO:     Uvicorn running on http://0.0.0.0:8501 (Press CTRL+C to quit)
+worker-1  | []
+worker-1  | []
+worker-1  | []
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "PUBLISHED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "rows": 221,
+worker-1  |       "incoming_campaigns": 119,
+worker-1  |       "latest_campaigns": 119,
+worker-1  |       "active_model": "part3-full-refit-102",
+worker-1  |       "new_predictions": 119,
+worker-1  |       "retrain": "deferred: fewer than two new eligible campaigns per class",
+worker-1  |       "eligible": 16
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]
+worker-1  | [
+worker-1  |   [
+worker-1  |     "part4/live/incoming/20261215T215337852857Z-ec38b20505c8a83299cf95c9be0d4d3ff055aca279b64e71c6201e348f87706b.csv",
+worker-1  |     {
+worker-1  |       "status": "SKIPPED",
+worker-1  |       "dataset_id": 2,
+worker-1  |       "reason": "already published content"
+worker-1  |     }
+worker-1  |   ]
+worker-1  | ]

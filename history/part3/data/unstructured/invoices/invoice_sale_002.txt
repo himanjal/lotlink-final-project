@@ -1,0 +1,13 @@
+LotLink FICTIONAL invoice
+Sale ID: 2 | Date: 2025-06-10
+Dealership: LotLink Queens (LOT-A)
+Customer ID: 7
+Vehicle: 2020 Honda Civic | VIN ZZZ00000000000002 | Inventory ID 36
+
+Line items:
+  Vehicle price        USD 17,006.00
+  Trade-in credit      -USD 6,400.00 (trade-in vehicle ID 36)
+  Net amount due       USD 10,606.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

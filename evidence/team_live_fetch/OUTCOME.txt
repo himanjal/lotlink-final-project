@@ -1,0 +1,1 @@
+Live NHTSA fetch (after fetch_nhtsa.py fix): 221 rows / 119 campaigns written to part4/live/incoming; worker PUBLISHED as dataset_id 2, 119 new predictions with active model part3-full-refit-102; retraining deferred (fewer than two new eligible campaigns per class). First attempt failed on HTTP 400 for a no-recall vehicle (Hyundai Elantra 2018); fixed in fetch_nhtsa.py.

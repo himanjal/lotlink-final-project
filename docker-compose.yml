@@ -1,0 +1,72 @@
+# Isolated Part IV runtime. Never reuse the Part III volume or live business database.
+x-runtime: &runtime
+  build: .
+  environment:
+    # PostgreSQL URI requires URL-safe classroom password (letters/numbers only).
+    DATABASE_URL: postgresql+psycopg://lotlink:${LOTLINK_DB_PASSWORD:?Set LOTLINK_DB_PASSWORD}@db:5432/lotlink
+    LOTLINK_STATE: /state
+    LOTLINK_REPLAY: ${LOTLINK_REPLAY:-1}
+    LOTLINK_RUN_NAMESPACE: ${LOTLINK_RUN_NAMESPACE:-default}
+    BLOB_BACKEND: ${BLOB_BACKEND:-local}
+    AZURE_STORAGE_ACCOUNT_URL: ${AZURE_STORAGE_ACCOUNT_URL:-}
+    AZURE_CONTAINER: ${AZURE_CONTAINER:-lotlink-lake}
+    AZURE_STORAGE_SAS_TOKEN: ${AZURE_STORAGE_SAS_TOKEN:-}
+    AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+    AZURE_TENANT_ID: ${AZURE_TENANT_ID:-}
+    AZURE_CLIENT_ID: ${AZURE_CLIENT_ID:-}
+    AZURE_CLIENT_SECRET: ${AZURE_CLIENT_SECRET:-}
+  volumes:
+    - lotlink_state:/state
+    - ./evidence:/app/evidence
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lotlink
+      POSTGRES_PASSWORD: ${LOTLINK_DB_PASSWORD:?Set LOTLINK_DB_PASSWORD}
+      POSTGRES_DB: lotlink
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - lotlink_pgdata:/var/lib/postgresql/data
+      - ./sql/00_lotlink_schema.sql:/docker-entrypoint-initdb.d/00_lotlink_schema.sql:ro
+      - ./sql/01_load_data.sql:/docker-entrypoint-initdb.d/01_load_data.sql:ro
+      - ./sql/02_physical_extensions.sql:/docker-entrypoint-initdb.d/02_physical_extensions.sql:ro
+      - ./sql/03_load_analytics.sql:/docker-entrypoint-initdb.d/03_load_analytics.sql:ro
+      - ./data/raw/synthetic:/imports:ro
+      - ./data/analytics_holdout_predictions.csv:/analytics/analytics_holdout_predictions.csv:ro
+      - ./data/analytics_service_suggestions.csv:/analytics/analytics_service_suggestions.csv:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U lotlink -d lotlink && PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U lotlink -d lotlink -Atc 'SELECT count(*) FROM lotlink.vehicles' | grep -qx 83"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  init:
+    <<: *runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python","-c","from lotlink import db; print('Part IV ORM schema initialized')"]
+  app:
+    <<: *runtime
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8501:8501"
+  worker:
+    <<: *runtime
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["python","-m","lotlink.pipeline","--watch","5"]
+  fetcher:
+    <<: *runtime
+    profiles: ["live-fetch"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["python","-m","lotlink.fetch_nhtsa","--watch","86400"]
+volumes:
+  lotlink_pgdata:
+  lotlink_state:

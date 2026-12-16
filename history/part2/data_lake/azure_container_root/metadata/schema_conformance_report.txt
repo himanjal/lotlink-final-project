@@ -1,0 +1,110 @@
+
+==============================================================================
+A. COLUMN CONFORMANCE (type, length, required, alternate keys)  -- 112 columns
+==============================================================================
+  Result: 112 columns checked, 0 with problems.
+  Optional columns that are never populated are listed above as [note].
+
+==============================================================================
+B. RELATIONSHIPS: contract optionality vs actual nulls, and cardinality (children per parent)
+==============================================================================
+  child.field -> parent                                      opt nulls orphans | parents w/ kids min max   avg
+  source_systems.dealership_id -> dealerships                Yes     3       0 |      3/3          1   1  1.00
+  customer_source_records.customer_id -> customers           Yes    14       0 |     58/58         1   4  2.02
+  customer_source_records.source_system_id -> source_systems No      0       0 |      3/6          0  46 21.83
+  inventory_records.vehicle_id -> vehicles                   No      0       0 |     83/83         1   2  1.18
+  inventory_records.dealership_id -> dealerships             No      0       0 |      3/3         29  35 32.67
+  inventory_records.source_system_id -> source_systems       No      0       0 |      3/6          0  35 16.33
+  vehicle_transfers.vehicle_id -> vehicles                   No      0       0 |     18/83         0   1  0.22
+  vehicle_transfers.from_dealership_id -> dealerships        No      0       0 |      3/3          4   8  6.00
+  vehicle_transfers.to_dealership_id -> dealerships          No      0       0 |      3/3          5   7  6.00
+  sales.inventory_id -> inventory_records                    No      0       0 |     63/98         0   1  0.64
+  sales.customer_id -> customers                             No      0       0 |     56/58         0   2  1.09
+  sales.source_system_id -> source_systems                   No      0       0 |      3/6          0  24 10.50
+  trade_ins.sale_id -> sales                                 No      0       0 |      9/63         0   1  0.14
+  trade_ins.trade_in_vehicle_id -> vehicles                  No      0       0 |      9/83         0   1  0.11
+  service_orders.vehicle_id -> vehicles                      No      0       0 |     47/83         0   8  1.53
+  service_orders.dealership_id -> dealerships                No      0       0 |      3/3         39  48 42.33
+  service_orders.customer_id -> customers                    Yes     0       0 |     42/58         0   9  2.19
+  service_orders.source_system_id -> source_systems          No      0       0 |      1/6          0 127 21.17
+  documents.source_system_id -> source_systems               No      0       0 |      4/6          0  22  7.00
+  documents.sale_id -> sales                                 Yes    27       0 |     15/63         0   1  0.24
+  documents.service_order_id -> service_orders               Yes    22       0 |     19/127        0   2  0.16
+  documents.vehicle_id -> vehicles                           Yes    35       0 |      7/83         0   1  0.08
+  recall_campaigns.source_system_id -> source_systems        No      0       0 |      1/6          0   6  1.00
+  vehicle_recall_matches.vehicle_id -> vehicles              No      0       0 |     31/83         0   1  0.37
+  vehicle_recall_matches.recall_campaign_id -> recall_campaigns No      0       0 |      6/6          3   7  5.17
+  Reading: 'parents w/ kids' < total means some parents have no child rows (e.g., dealerships never used).
+
+==============================================================================
+C. CROSS-TABLE CONSISTENCY (things a PK/FK check cannot see)
+==============================================================================
+  [ok]   inventory.source_system belongs to the same dealership as the inventory row
+  [ok]   sales.source_system belongs to the dealership of the sold inventory row
+  [ok]   COMPLETED sales: stay is SOLD and departure_date = sale_date (PENDING/CANCELLED sales excluded)
+  [ok]   at most one live (non-cancelled) sale per inventory row
+  [ok]   inventory rows with status SOLD all have a COMPLETED sale
+  [ok]   inventory rows with status TRANSFERRED all match a transfer
+  [ok]   inventory rows with status IN_TRANSIT match an IN_TRANSIT transfer
+  [ok]   inventory rows with TRANSFER acquisition all match a transfer
+  [ok]   trade-in: vehicle differs from the vehicle sold
+  [ok]   trade-in: received_on equals the sale_date
+  [ok]   trade-in: credit_amount <= appraisal_amount
+  [ok]   trade-in vehicles later/also appear in inventory
+  [ok]   service: closed_on >= opened_on
+  [ok]   service: CLOSED orders have closed_on; OPEN ones don't
+  [ok]   service: source system of the order is the service export or that dealership's DMS
+  [ok]   service: opened after the vehicle record was created
+  [ok]   inventory: arrival on/after vehicle created_on
+  [ok]   inventory: dates on/after dealership opened_on
+  [ok]   money values positive (asking, sale, cost)
+  [ok]   source records: MATCHED rows have customer_id; PENDING_REVIEW rows do not
+  [ok]   customer_source_records: linked raw name is a plausible variant of the canonical name (same last name ignoring case/space; first name may be a nickname or initial)
+  [ok]   recall: model_year_start <= model_year_end
+  [ok]   sales: customer & dealership same group (3 lots) -- customer created_on <= sale_date
+  [ok]   each dealership has inventory, service, and a source system
+
+==============================================================================
+D. CATEGORICAL VALUES (look for casing/spelling drift; the schema has no ENUM/lookup tables)
+==============================================================================
+  dealerships.status: {'ACTIVE': 3}
+  source_systems.source_kind: {'DEALER_DMS': 3, 'SERVICE_EXPORT': 1, 'SYNTHETIC_EXTERNAL': 1, 'PUBLIC_REFERENCE': 1}
+  source_systems.file_format: {'CSV': 4, 'CSV/TXT': 1, 'JSON': 1}
+  customers.customer_status: {'ACTIVE': 56, 'INACTIVE': 1, 'MERGED': 1}
+  customer_source_records.match_status: {'MATCHED': 117, 'PENDING_REVIEW': 14}
+  vehicles.fuel_type: {'Gasoline': 72, 'Hybrid': 11}
+  vehicles.body_style: {'Sedan': 30, 'SUV': 45, 'Wagon': 8}
+  inventory_records.inventory_status: {'TRANSFERRED': 15, 'SOLD': 61, 'WHOLESALED': 5, 'IN_STOCK': 15, 'SALE_PENDING': 1, 'IN_TRANSIT': 1}
+  inventory_records.acquisition_type: {'AUCTION': 74, 'TRANSFER': 15, 'TRADE_IN': 9}
+  vehicle_transfers.transfer_status: {'COMPLETED': 15, 'CANCELLED': 1, 'IN_TRANSIT': 1, 'PLANNED': 1}
+  vehicle_transfers.reason: {'Inventory balancing': 16, 'Customer request': 2}
+  sales.sale_status: {'COMPLETED': 61, 'CANCELLED': 1, 'PENDING': 1}
+  service_orders.concern_code: {'BRAKES': 13, 'TIRES': 9, 'BATTERY': 23, 'ELECTRICAL': 27, 'SUSPENSION': 18, 'OIL_CHANGE': 26, 'ENGINE': 11}
+  service_orders.service_status: {'CLOSED': 120, 'CANCELLED': 1, 'OPEN': 6}
+  documents.mime_type: {'text/plain': 40, 'application/pdf': 2}
+  vehicle_recall_matches.match_basis: {'YEAR_MAKE_MODEL': 29, 'SYNTHETIC_VIN_CHECK': 2}
+  vehicle_recall_matches.verification_status: {'POTENTIAL': 29, 'VERIFIED_AFFECTED': 1, 'VERIFIED_NOT_AFFECTED': 1}
+  recall_campaigns.component: {'AIR_BAG': 1, 'BRAKES': 1, 'STEERING': 1, 'FUEL_SYSTEM': 1, 'ELECTRICAL': 1, 'LIGHTS': 1}
+
+==============================================================================
+E. SUFFICIENCY: does the data demonstrate each relationship the report needs?
+==============================================================================
+  [OK ] vehicles with >1 inventory stay: 15
+  [OK ] transfers: 18; distinct routes: [('1', '2'), ('2', '1'), ('2', '3'), ('3', '1')]
+  [OK ] customers seen at >1 dealership: 38 of 58
+  [OK ] customers with >1 raw source record (duplicate-review cases): 38 -> ['1', '2', '3', '4', '5', '6', '7', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '25', '26', '27', '28', '29', '37', '38', '39', '41', '42', '43', '44', '45', '46', '47', '49', '50']
+  [OK ] match_status variety: {'MATCHED': 117, 'PENDING_REVIEW': 14}  (NULL customer_id 'pending review' rows: 14)
+  [OK ] vehicles currently in stock (open inventory rows): 16
+  [OK ] trade-ins: 9
+  [OK ] distinct vehicles serviced: 47 of 83
+  [OK ] repeat concerns on same vehicle (concern_code): 30 vehicle/concern pairs
+  [OK ] documents: 42 total = 20 service, 15 sale, 7 vehicle; mime {'text/plain': 40, 'application/pdf': 2}
+  [OK ] recall matches: 31, statuses {'POTENTIAL': 29, 'VERIFIED_AFFECTED': 1, 'VERIFIED_NOT_AFFECTED': 1} (29 POTENTIAL and 2 explicitly fictional SYNTHETIC_VIN_CHECK verified-state examples; no genuine NHTSA VIN verification)
+  [info] vehicles with no inventory record: []
+  [info] customers with no sale and no service order: ['23', '24']
+  [info] row counts vs Entities sheet: customers=58/24, customer_source_records=131/35, vehicles=83/42, inventory_records=98/48, vehicle_transfers=18/10, sales=63/13, trade_ins=9/4, service_orders=127/32, documents=42/12, vehicle_recall_matches=31/10 (differences = rows added since the contract was written)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  0 contract/consistency FAILURES. See [GAP]/[info] lines for sufficiency notes.

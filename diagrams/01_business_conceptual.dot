@@ -1,0 +1,20 @@
+digraph G { graph [bgcolor="white", pad=.18, nodesep=.26, ranksep=.43, splines=polyline, fontname="DejaVu Sans"]; node [shape=box, style="rounded,filled", fillcolor="#eef4f7", color="#50788d", fontname="DejaVu Sans", fontsize=11, margin=".14,.10"]; edge [color="#617f90",fontname="DejaVu Sans",fontsize=9,arrowsize=.72];
+rankdir=TB;
+ customer [label="Returning customer
+Purchase / service / trade-in",fillcolor="#e1eef2"];
+ subgraph cluster_lots {label="Fictional ownership group"; color="#a8bbc6"; queens [label="Queens
+Sales & inventory"]; brooklyn [label="Brooklyn
+Sales & service"]; jersey [label="Jersey City
+Sales & service"]; {rank=same;queens;brooklyn;jersey}}
+ staff [label="Service advisor / salesperson
+Initiates request"]; tech [label="Technician
+Reviews history & evidence"]; manager [label="Manager
+Records disposition and feedback"];
+ external [label="NHTSA public data
+External information provider",fillcolor="#e4f2ed",color="#4b8d80"];
+ system [label="LotLink integration service
+Shared ODS & review tasks",fillcolor="#d9e9f0"];
+ customer -> queens; customer -> brooklyn; customer -> jersey;
+ queens -> staff;brooklyn -> staff;jersey -> staff;staff -> system [label="request"]; external -> system [label="independent updates"]; system -> tech [label="evidence"];tech -> manager [label="findings"];manager -> system [label="decision",constraint=false];
+
+}

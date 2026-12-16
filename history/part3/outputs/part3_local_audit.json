@@ -1,0 +1,142 @@
+{
+  "local_artifact_checks": 26,
+  "passed": 26,
+  "failed": 0,
+  "important_unverified": [
+    "PostgreSQL physical deployment and EXPLAIN execution (no local Postgres runtime)",
+    "Azure ML job and cloud analytics execution (no Azure credentials provided)",
+    "real dealership adoption or field evaluation"
+  ],
+  "results": [
+    {
+      "name": "13 operational source tables",
+      "passed": true,
+      "details": "13"
+    },
+    {
+      "name": "675 synthetic records",
+      "passed": true,
+      "details": "675"
+    },
+    {
+      "name": "112 total source attributes",
+      "passed": true,
+      "details": "112"
+    },
+    {
+      "name": "13 operational CREATE TABLE statements",
+      "passed": true,
+      "details": "13"
+    },
+    {
+      "name": "25 foreign key roles in proposed PostgreSQL model",
+      "passed": true,
+      "details": "25"
+    },
+    {
+      "name": "13 local PostgreSQL COPY statements",
+      "passed": true,
+      "details": "13"
+    },
+    {
+      "name": "59 catalogued files exist and match SHA-256+size",
+      "passed": true,
+      "details": "59 files; errors=[]"
+    },
+    {
+      "name": "42 linked documents found and checksummed",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "NHTSA 923 variant rows and 102 independent campaigns",
+      "passed": true,
+      "details": "923 rows, 102 campaigns"
+    },
+    {
+      "name": "Trained model artifact exists",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "No overlap in train/holdout campaign IDs",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Holdout contains 26 unique CAMPNO",
+      "passed": true,
+      "details": "26"
+    },
+    {
+      "name": "Model holdout predictions agree with stored result",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Selected model is campaign-level word+char SVM",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Upgraded training and holdout campaign IDs disjoint",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SVM exploratory holdout agrees with recorded accuracy",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SQL analytics import matches 26 SVM predictions",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Refit inference model exists, unevaluated on fresh holdout",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Recorded earlier same-VIN CR-V service note",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Retrieval model and index exist",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Exported service matching suggestions for import",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Historic service: five earlier-note queries, six same-VIN candidate pairs",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Service proxy: 17 eligible, TF-IDF and lexical baseline both 17 correct",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Service suggestion lineage: all six prior notes share vehicle and predate query",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "PostgreSQL CSV imports exactly six evaluated historical note pairs",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Vehicle 8 CR-V earlier Brooklyn note represented once",
+      "passed": true,
+      "details": ""
+    }
+  ]
+}

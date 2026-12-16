@@ -1,0 +1,12 @@
+LotLink FICTIONAL service note
+Service order 64 | Opened 2025-10-17 | Closed 2025-10-19
+Dealership: LotLink Queens (LOT-A)
+Vehicle: 2021 Ford Escape | VIN ZZZ00000000000003 | Vehicle ID 3
+Odometer: 31,134 miles | Customer ID 10
+Concern: BATTERY | Total cost USD 163.00 | Status CLOSED
+Summary on file: Repeat battery reported; review prior service notes
+Cross-location history: service order 34 on 2025-07-24 at LotLink Brooklyn covered the same concern; this looks like a repeat concern.
+Inspection: Checked terminals, cables and alternator output.
+Observations: Weak cranking and low resting voltage.
+Work performed / recommendation: Fitted a new battery and verified charging output.
+No real customer or vehicle data is present.

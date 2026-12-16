@@ -1,0 +1,10 @@
+name: lotlink-part3
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pandas>=2.0
+  - numpy>=1.25
+  - scikit-learn>=1.4
+  - matplotlib>=3.8
+  - joblib>=1.3
+  - xgboost>=2.0

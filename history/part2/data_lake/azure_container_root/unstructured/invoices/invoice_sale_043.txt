@@ -1,0 +1,12 @@
+LotLink FICTIONAL invoice
+Sale ID: 43 | Date: 2026-02-26
+Dealership: LotLink Queens (LOT-A)
+Customer ID: 38
+Vehicle: 2020 Toyota RAV4 | VIN ZZZ00000000000055 | Inventory ID 68
+
+Line items:
+  Vehicle price        USD 23,102.00
+  Net amount due       USD 23,102.00
+
+Sale status: COMPLETED
+This is a synthetic demo invoice, not a real sales invoice. No real customer or vehicle data is present.

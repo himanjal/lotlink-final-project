@@ -1,0 +1,128 @@
+service_order_id,vehicle_id,dealership_id,customer_id,source_system_id,opened_on,closed_on,odometer_miles,concern_code,service_summary,total_cost,service_status
+1,8,2,1,4,2025-10-04,2025-10-06,33195,BRAKES,Repeat brake noise reported; review prior service notes,108.00,CLOSED
+2,8,3,1,4,2026-01-15,2026-01-17,34390,BRAKES,Repeat brake noise reported; review prior service notes,131.00,CLOSED
+3,22,2,14,4,2025-09-03,2025-09-04,35585,TIRES,Inspect tires concerns; routine diagnostic,154.00,CLOSED
+4,29,3,21,4,2025-09-14,2025-09-16,36780,BATTERY,Inspect battery concerns; routine diagnostic,177.00,CLOSED
+5,36,1,2,4,2025-09-25,2025-09-28,37975,ELECTRICAL,Inspect electrical concerns; routine diagnostic,200.00,CLOSED
+6,1,2,4,4,2025-10-06,2025-10-07,39170,SUSPENSION,Inspect suspension concerns; routine diagnostic,223.00,CLOSED
+7,8,3,1,4,2025-10-17,2025-10-19,33346,BRAKES,Inspect brakes concerns; routine diagnostic,246.00,CLOSED
+8,15,1,17,4,2025-10-28,2025-10-31,41560,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,269.00,CLOSED
+9,22,2,14,4,2025-11-08,2025-11-09,42755,BRAKES,Inspect brakes concerns; routine diagnostic,292.00,CLOSED
+10,29,1,21,4,2025-11-19,2025-11-21,43950,ENGINE,Inspect engine concerns; routine diagnostic,315.00,CLOSED
+11,36,1,2,4,2025-11-30,2025-12-03,45145,TIRES,Inspect tires concerns; routine diagnostic,338.00,CLOSED
+12,1,2,4,4,2025-12-11,2025-12-12,46340,BATTERY,Inspect battery concerns; routine diagnostic,361.00,CLOSED
+13,8,3,1,4,2025-12-22,2025-12-24,34112,ELECTRICAL,Inspect electrical concerns; routine diagnostic,384.00,CLOSED
+14,15,2,17,4,2026-01-02,2026-01-05,48730,SUSPENSION,Inspect suspension concerns; routine diagnostic,407.00,CLOSED
+15,22,1,14,4,2026-01-13,2026-01-14,49925,BRAKES,Inspect brakes concerns; routine diagnostic,430.00,CLOSED
+16,29,3,21,4,2026-01-24,2026-01-26,51120,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,453.00,CLOSED
+17,36,3,2,4,2026-02-04,2026-02-07,52315,BRAKES,Inspect brakes concerns; routine diagnostic,476.00,CLOSED
+18,1,2,4,4,2026-02-15,2026-02-16,53510,ENGINE,Inspect engine concerns; routine diagnostic,499.00,CLOSED
+19,8,3,1,4,2026-02-26,2026-02-28,35020,TIRES,Inspect tires concerns; routine diagnostic,522.00,CLOSED
+20,15,1,17,4,2026-03-09,2026-03-12,55900,BATTERY,Inspect battery concerns; routine diagnostic,545.00,CLOSED
+21,22,2,14,4,2026-03-20,2026-03-21,57095,ELECTRICAL,Inspect electrical concerns; routine diagnostic,568.00,CLOSED
+22,29,3,21,4,2026-03-31,2026-04-02,58290,SUSPENSION,Inspect suspension concerns; routine diagnostic,591.00,CLOSED
+23,36,1,2,4,2026-04-11,2026-04-14,59485,BRAKES,Inspect brakes concerns; routine diagnostic,614.00,CLOSED
+24,1,2,4,4,2026-04-22,2026-04-23,60680,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,637.00,CLOSED
+25,8,3,1,4,2026-05-03,2026-05-05,36010,BRAKES,Inspect brakes concerns; routine diagnostic,660.00,CLOSED
+26,15,3,17,4,2026-05-14,2026-05-17,63070,ENGINE,Inspect engine concerns; routine diagnostic,683.00,CLOSED
+27,22,3,14,4,2026-05-25,2026-05-26,64265,TIRES,Inspect tires concerns; routine diagnostic,706.00,CLOSED
+28,29,2,21,4,2026-06-05,2026-06-07,65460,BATTERY,Inspect battery concerns; routine diagnostic,729.00,CLOSED
+29,36,1,2,4,2026-06-16,2026-06-19,66655,ELECTRICAL,Inspect electrical concerns; routine diagnostic,752.00,CLOSED
+30,1,2,4,4,2026-06-27,2026-06-28,67850,SUSPENSION,Inspect suspension concerns; routine diagnostic,775.00,CLOSED
+31,8,3,1,4,2026-07-08,2026-07-10,37000,BRAKES,Inspect brakes concerns; routine diagnostic,798.00,CLOSED
+32,15,1,17,4,2026-07-19,2026-07-22,70240,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,821.00,CLOSED
+33,2,2,7,4,2025-07-18,2025-07-22,38362,ELECTRICAL,Inspect electrical concerns; routine diagnostic,530.00,CLOSED
+34,3,2,10,4,2025-07-24,2025-07-27,29530,BATTERY,Inspect battery concerns; routine diagnostic,313.00,CLOSED
+35,11,3,10,4,2025-08-24,2025-08-28,23561,ELECTRICAL,Inspect electrical concerns; routine diagnostic,413.00,CLOSED
+36,5,1,16,4,2025-08-25,2025-08-28,17924,ELECTRICAL,Inspect electrical concerns; routine diagnostic,444.00,CLOSED
+37,4,1,13,4,2025-09-04,2025-09-07,25943,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,64.00,CLOSED
+38,12,3,13,4,2025-09-06,2025-09-10,17440,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,83.00,CLOSED
+39,6,1,19,4,2025-09-14,2025-09-18,14253,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,76.00,CLOSED
+40,7,2,22,4,2025-09-22,2025-09-24,50073,SUSPENSION,Inspect suspension concerns; routine diagnostic,517.00,CLOSED
+41,13,2,16,4,2025-09-29,2025-10-01,11136,BATTERY,Inspect battery concerns; routine diagnostic,165.00,CLOSED
+42,10,2,7,4,2025-10-21,2025-10-22,33150,BRAKES,Inspect brakes concerns; routine diagnostic,251.00,CLOSED
+43,9,1,4,4,2025-10-23,2025-10-24,39776,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,106.00,CLOSED
+44,2,3,7,4,2025-11-03,2025-11-07,39675,BATTERY,Inspect battery concerns; routine diagnostic,180.00,CLOSED
+45,17,3,3,4,2025-11-18,2025-11-22,30164,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,78.00,CLOSED
+46,38,3,20,4,2025-11-18,2025-11-20,30014,SUSPENSION,Inspect suspension concerns; routine diagnostic,1055.00,CLOSED
+47,4,2,13,4,2025-11-26,2025-11-30,27634,OIL_CHANGE,Repeat oil change reported; review prior service notes,105.00,CLOSED
+48,13,1,16,4,2025-11-30,2025-12-01,12427,BATTERY,Repeat battery reported; review prior service notes,281.00,CLOSED
+49,11,2,10,4,2025-12-16,2025-12-18,25748,ENGINE,Inspect engine concerns; routine diagnostic,1218.00,CLOSED
+50,6,3,19,4,2025-12-22,2025-12-25,16260,OIL_CHANGE,Repeat oil change reported; review prior service notes,101.00,CLOSED
+51,18,3,5,4,2026-01-04,2026-01-08,24369,TIRES,Inspect tires concerns; routine diagnostic,879.00,CLOSED
+52,20,1,6,4,2026-01-30,2026-02-03,12459,BATTERY,Inspect battery concerns; routine diagnostic,201.00,CLOSED
+53,38,1,20,4,2026-02-04,2026-02-06,30959,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,90.00,CLOSED
+54,9,1,4,4,2026-02-19,2026-02-22,42246,ELECTRICAL,Inspect electrical concerns; routine diagnostic,696.00,CLOSED
+55,23,3,8,4,2026-02-27,2026-03-03,37825,BATTERY,Inspect battery concerns; routine diagnostic,188.00,CLOSED
+56,18,3,5,4,2026-03-01,2026-03-02,25500,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,52.00,CLOSED
+57,17,1,3,4,2026-03-17,2026-03-19,32629,BATTERY,Inspect battery concerns; routine diagnostic,153.00,CLOSED
+58,24,2,9,4,2026-04-07,2026-04-08,33486,ELECTRICAL,Inspect electrical concerns; routine diagnostic,337.00,CLOSED
+59,20,1,6,4,2026-04-29,2026-05-02,13689,ENGINE,Inspect engine concerns; routine diagnostic,924.00,CLOSED
+60,26,2,12,4,2026-10-20,,22686,ELECTRICAL,Inspect electrical concerns; customer cancelled before work started,0.00,CANCELLED
+61,30,3,18,4,2026-11-10,,37433,BRAKES,Inspect brakes concerns; vehicle in service,392.00,OPEN
+62,32,2,11,4,2026-11-12,,25977,OIL_CHANGE,Inspect oil change concerns; vehicle in service,58.00,OPEN
+63,28,1,15,4,2026-11-13,,50802,TIRES,Inspect tires concerns; vehicle in service,695.00,OPEN
+64,3,1,10,4,2025-10-17,2025-10-19,31134,BATTERY,Repeat battery reported; review prior service notes,163.00,CLOSED
+65,5,2,16,4,2025-11-15,2025-11-18,19489,ELECTRICAL,Repeat electrical reported; review prior service notes,640.00,CLOSED
+66,3,3,10,4,2025-12-21,2025-12-22,32034,BATTERY,Repeat battery reported; review prior service notes,152.00,CLOSED
+67,7,3,22,4,2026-01-14,2026-01-16,51471,SUSPENSION,Repeat suspension reported; review prior service notes,585.00,CLOSED
+68,2,2,7,4,2026-01-18,2026-01-19,40889,BATTERY,Repeat battery reported; review prior service notes,287.00,CLOSED
+69,6,1,19,4,2026-03-09,2026-03-10,17442,ENGINE,Inspect engine concerns; routine diagnostic,716.00,CLOSED
+70,4,3,13,4,2026-03-16,2026-03-20,29572,BRAKES,Inspect brakes concerns; routine diagnostic,594.00,CLOSED
+71,2,3,7,4,2026-04-25,2026-04-29,42284,BATTERY,Repeat battery reported; review prior service notes,276.00,CLOSED
+72,45,3,25,4,2026-05-15,2026-05-18,37221,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,104.00,CLOSED
+73,43,1,26,4,2026-06-01,2026-06-03,22778,ELECTRICAL,Inspect electrical concerns; routine diagnostic,238.00,CLOSED
+74,44,2,27,4,2026-06-18,2026-06-19,30033,ELECTRICAL,Inspect electrical concerns; routine diagnostic,671.00,CLOSED
+75,47,1,28,4,2026-07-24,2026-07-27,32168,ELECTRICAL,Inspect electrical concerns; routine diagnostic,203.00,CLOSED
+76,45,2,25,4,2026-08-02,2026-08-06,38279,OIL_CHANGE,Repeat oil change reported; review prior service notes,79.00,CLOSED
+77,25,3,29,4,2026-08-19,2026-08-23,26987,SUSPENSION,Inspect suspension concerns; routine diagnostic,851.00,CLOSED
+78,44,1,27,4,2026-08-19,2026-08-21,31056,ELECTRICAL,Repeat electrical reported; review prior service notes,519.00,CLOSED
+79,43,2,26,4,2026-09-08,2026-09-12,24228,ELECTRICAL,Repeat electrical reported; review prior service notes,572.00,CLOSED
+80,8,2,1,4,2026-09-09,2026-09-11,37782,ELECTRICAL,Inspect electrical concerns; routine diagnostic,656.00,CLOSED
+81,1,3,4,4,2026-09-12,2026-09-15,69014,SUSPENSION,Repeat suspension reported; review prior service notes,417.00,CLOSED
+82,47,3,28,4,2026-09-30,2026-10-04,33616,SUSPENSION,Inspect suspension concerns; routine diagnostic,516.00,CLOSED
+83,46,1,31,4,2026-10-29,2026-10-31,21203,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,91.00,CLOSED
+84,43,2,26,4,2026-11-13,,25218,BRAKES,Inspect brakes concerns; vehicle in service,210.00,OPEN
+85,10,3,7,4,2026-01-04,2026-01-06,34750,BATTERY,Inspect battery concerns; routine diagnostic,279.00,CLOSED
+86,62,3,37,4,2026-02-21,2026-02-22,18024,SUSPENSION,Inspect suspension concerns; routine diagnostic,623.00,CLOSED
+87,3,1,10,4,2026-02-23,2026-02-26,32840,ENGINE,Inspect engine concerns; routine diagnostic,1418.00,CLOSED
+88,11,3,10,4,2026-03-15,2026-03-16,26896,ENGINE,Repeat engine reported; review prior service notes,1258.00,CLOSED
+89,10,1,7,4,2026-03-27,2026-03-30,36361,BATTERY,Repeat battery reported; review prior service notes,189.00,CLOSED
+90,38,3,20,4,2026-04-04,2026-04-07,31911,OIL_CHANGE,Repeat oil change reported; review prior service notes,56.00,CLOSED
+91,7,1,22,4,2026-04-18,2026-04-19,53145,SUSPENSION,Repeat suspension reported; review prior service notes,322.00,CLOSED
+92,67,1,40,4,2026-04-22,2026-04-24,43522,BATTERY,Inspect battery concerns; routine diagnostic,230.00,CLOSED
+93,55,2,38,4,2026-04-23,2026-04-24,37407,SUSPENSION,Inspect suspension concerns; routine diagnostic,714.00,CLOSED
+94,56,3,39,4,2026-04-28,2026-05-02,36049,TIRES,Inspect tires concerns; routine diagnostic,729.00,CLOSED
+95,63,2,41,4,2026-05-09,2026-05-13,24264,BATTERY,Inspect battery concerns; routine diagnostic,202.00,CLOSED
+96,69,3,43,4,2026-05-13,2026-05-15,29243,ENGINE,Inspect engine concerns; routine diagnostic,654.00,CLOSED
+97,57,3,42,4,2026-05-17,2026-05-21,21574,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,77.00,CLOSED
+98,4,1,13,4,2026-05-25,2026-05-29,30740,ELECTRICAL,Inspect electrical concerns; routine diagnostic,246.00,CLOSED
+99,58,1,44,4,2026-06-02,2026-06-06,48996,OIL_CHANGE,Inspect oil change concerns; routine diagnostic,65.00,CLOSED
+100,62,2,37,4,2026-06-02,2026-06-05,19584,ENGINE,Inspect engine concerns; routine diagnostic,937.00,CLOSED
+101,7,3,22,4,2026-06-16,2026-06-19,53945,ENGINE,Inspect engine concerns; routine diagnostic,844.00,CLOSED
+102,59,3,45,4,2026-06-17,2026-06-20,37870,ELECTRICAL,Inspect electrical concerns; routine diagnostic,625.00,CLOSED
+103,56,2,39,4,2026-06-22,2026-06-25,37249,SUSPENSION,Inspect suspension concerns; routine diagnostic,333.00,CLOSED
+104,55,1,38,4,2026-06-26,2026-06-30,38294,BATTERY,Inspect battery concerns; routine diagnostic,207.00,CLOSED
+105,61,3,46,4,2026-06-30,2026-07-03,32019,ELECTRICAL,Inspect electrical concerns; routine diagnostic,377.00,CLOSED
+106,11,2,10,4,2026-07-03,2026-07-05,28686,BATTERY,Inspect battery concerns; routine diagnostic,174.00,CLOSED
+107,38,1,20,4,2026-07-12,2026-07-16,33853,SUSPENSION,Inspect suspension concerns; routine diagnostic,484.00,CLOSED
+108,20,3,6,4,2026-07-23,2026-07-27,15253,SUSPENSION,Inspect suspension concerns; routine diagnostic,707.00,CLOSED
+109,2,2,7,4,2026-07-29,2026-07-31,43780,ELECTRICAL,Inspect electrical concerns; routine diagnostic,255.00,CLOSED
+110,29,3,21,4,2026-08-08,2026-08-10,66535,BATTERY,Repeat battery reported; review prior service notes,280.00,CLOSED
+111,57,2,42,4,2026-08-17,2026-08-21,23470,OIL_CHANGE,Repeat oil change reported; review prior service notes,58.00,CLOSED
+112,58,2,44,4,2026-08-23,2026-08-24,50122,OIL_CHANGE,Repeat oil change reported; review prior service notes,86.00,CLOSED
+113,65,1,47,4,2026-08-24,2026-08-26,15588,TIRES,Inspect tires concerns; routine diagnostic,602.00,CLOSED
+114,63,1,41,4,2026-09-04,2026-09-08,25784,ELECTRICAL,Inspect electrical concerns; routine diagnostic,331.00,CLOSED
+115,59,1,45,4,2026-09-08,2026-09-10,39276,ELECTRICAL,Repeat electrical reported; review prior service notes,483.00,CLOSED
+116,64,2,48,4,2026-09-08,2026-09-12,30842,BATTERY,Inspect battery concerns; routine diagnostic,244.00,CLOSED
+117,68,3,49,4,2026-09-21,2026-09-22,43524,ELECTRICAL,Inspect electrical concerns; routine diagnostic,340.00,CLOSED
+118,61,2,46,4,2026-09-22,2026-09-24,33032,ELECTRICAL,Repeat electrical reported; review prior service notes,674.00,CLOSED
+119,15,3,17,4,2026-09-27,2026-09-29,71649,ELECTRICAL,Inspect electrical concerns; routine diagnostic,601.00,CLOSED
+120,56,1,39,4,2026-10-13,2026-10-17,39000,TIRES,Inspect tires concerns; routine diagnostic,522.00,CLOSED
+121,71,3,50,4,2026-10-13,2026-10-15,33415,SUSPENSION,Inspect suspension concerns; routine diagnostic,549.00,CLOSED
+122,20,1,6,4,2026-10-20,2026-10-24,17100,SUSPENSION,Repeat suspension reported; review prior service notes,1057.00,CLOSED
+123,58,3,44,4,2026-10-23,2026-10-25,51130,OIL_CHANGE,Repeat oil change reported; review prior service notes,71.00,CLOSED
+124,44,3,27,4,2026-10-27,2026-10-31,31955,ELECTRICAL,Repeat electrical reported; review prior service notes,243.00,CLOSED
+125,45,3,25,4,2026-10-31,2026-11-03,39655,OIL_CHANGE,Repeat oil change reported; review prior service notes,82.00,CLOSED
+126,2,2,7,4,2026-11-12,,45370,OIL_CHANGE,Inspect oil change concerns; vehicle in service,95.00,OPEN
+127,3,1,10,4,2026-11-13,,36785,OIL_CHANGE,Inspect oil change concerns; vehicle in service,95.00,OPEN
